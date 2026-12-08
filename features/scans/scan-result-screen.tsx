@@ -133,7 +133,7 @@ export function ScanResultScreen({ project, scan, history, rows, manualRemaining
 
           {scan.uncollected.length > 0 && (
             <section aria-label="수집하지 못한 항목">
-              <Collapsible className="rounded-xl border bg-card">
+              <Collapsible className="rounded-lg border bg-card shadow-xs">
                 <CollapsibleTrigger asChild>
                   <Button type="button" variant="ghost" className="w-full justify-between px-4">
                     <span className="flex items-center gap-2">

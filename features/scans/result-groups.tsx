@@ -65,7 +65,7 @@ function GroupTable({ scanId, group }: { scanId: string; group: ResultGroup }) {
       {/* 모바일: 항목 카드 */}
       <ul className="flex flex-col gap-3 p-3 md:hidden">
         {group.rows.map((row) => (
-          <li key={row.rule.no} className="flex flex-col gap-3 rounded-xl border bg-card p-4">
+          <li key={row.rule.no} className="flex flex-col gap-3 rounded-lg border bg-card shadow-xs p-4">
             <RuleLink scanId={scanId} row={row} />
             <div className="flex flex-wrap items-center gap-2">
               <VerdictBadge verdict={row.verdict} />
@@ -92,7 +92,7 @@ function GroupTable({ scanId, group }: { scanId: string; group: ResultGroup }) {
 export function ResultGroups({ scanId, groups }: { scanId: string; groups: ResultGroup[] }) {
   const visible = groups.filter((g) => g.rows.length > 0);
   return (
-    <Accordion type="multiple" defaultValue={groups.map((g) => String(g.principle.no))} className="overflow-hidden rounded-xl border bg-card">
+    <Accordion type="multiple" defaultValue={groups.map((g) => String(g.principle.no))} className="overflow-hidden rounded-lg border bg-card shadow-xs">
       {visible.map((group) => {
         const summary = ORDER.filter((v) => group.counts[v] > 0)
           .map((v) => `${v} ${group.counts[v]}`)

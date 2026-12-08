@@ -66,7 +66,7 @@ export function ManualCheckScreen({ scanId, project, rows, allRows, findings, se
           <h2 id="manual-heading" className="text-xl leading-[30px] font-semibold">
             확인할 항목
           </h2>
-          <Accordion type="multiple" className="overflow-hidden rounded-xl border bg-card">
+          <Accordion type="multiple" className="overflow-hidden rounded-lg border bg-card shadow-xs">
             {rows.map((r) => (
               <ManualItem key={r.rule.no} scanId={scanId} rule={r.rule} findings={findings[r.rule.no] ?? []} manual={manual} />
             ))}

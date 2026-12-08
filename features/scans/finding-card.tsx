@@ -12,7 +12,7 @@ import { boxToMarker } from "@/lib/markers";
 export function FindingCard({ scanId, finding, advisory, number }: { scanId: string; finding: FindingView; advisory?: boolean; number: number }) {
   const marker = boxToMarker(number, finding.selector, finding.box, finding.shot);
   return (
-    <li className="flex flex-col gap-3 rounded-xl border bg-card p-4">
+    <li className="flex flex-col gap-3 rounded-lg border bg-card shadow-xs p-4">
       <div className="flex flex-wrap items-center gap-2">
         <VerdictBadge verdict={finding.verdict} />
         {advisory && finding.verdict === "위반" && <AdvisoryBadge />}

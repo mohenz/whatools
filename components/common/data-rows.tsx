@@ -19,7 +19,7 @@ interface Props<T> {
 export function DataRows<T>({ items, columns, getKey, actions, caption }: Props<T>) {
   return (
     <>
-      <div className="hidden overflow-hidden rounded-xl border bg-card md:block">
+      <div className="hidden overflow-hidden rounded-lg border bg-card shadow-xs md:block">
         <Table>
           <caption className="sr-only">{caption}</caption>
           <TableHeader>
@@ -40,7 +40,7 @@ export function DataRows<T>({ items, columns, getKey, actions, caption }: Props<
                     {c.cell(item)}
                   </TableCell>
                 ))}
-                {actions && <TableCell className="text-right">{actions(item)}</TableCell>}
+                {actions && <TableCell><div className="flex flex-wrap items-center justify-end gap-2">{actions(item)}</div></TableCell>}
               </TableRow>
             ))}
           </TableBody>
@@ -49,7 +49,7 @@ export function DataRows<T>({ items, columns, getKey, actions, caption }: Props<
 
       <ul className="flex flex-col gap-3 md:hidden">
         {items.map((item) => (
-          <li key={getKey(item)} className="flex flex-col gap-3 rounded-xl border bg-card p-4">
+          <li key={getKey(item)} className="flex flex-col gap-3 rounded-lg border bg-card shadow-xs p-4">
             <dl className="flex flex-col gap-2 text-sm">
               {columns.map((c) => (
                 <div key={c.header} className="flex flex-col gap-0.5">

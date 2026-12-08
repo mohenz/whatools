@@ -21,7 +21,7 @@ export function PageResultsTab({ scanId, findings }: { scanId: string; findings:
           위반·수동확인 우선
         </Toggle>
       </div>
-      <ul className="overflow-hidden rounded-xl border bg-card">
+      <ul className="overflow-hidden rounded-lg border bg-card shadow-xs">
         {shown.map((r) => (
           <li key={r.rule.no} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 not-last:border-b px-4 py-1">
             <Link href={`/scans/${scanId}/items/${r.rule.no}`} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:no-underline md:min-h-9">

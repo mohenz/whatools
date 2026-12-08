@@ -21,7 +21,7 @@ export function LoginScreen() {
   const alertText = status === "invalid" || status === "locked" ? ALERT_TEXT[status] : null;
 
   return (
-    <>
+    <div className="min-h-dvh bg-muted">
       <header className="flex justify-end px-4 py-3 md:px-6">
         <ThemeToggle />
       </header>
@@ -30,7 +30,7 @@ export function LoginScreen() {
           <ShieldCheck className="size-6" aria-hidden="true" />
           웹 접근성 분석
         </div>
-        <div className="flex flex-col gap-6 rounded-xl border bg-card p-6 text-card-foreground">
+        <div className="flex flex-col gap-6 rounded-lg border bg-card shadow-xs p-6 text-card-foreground">
           <h1 className="text-2xl leading-[34px] font-bold">로그인</h1>
 
           {alertText && (
@@ -98,6 +98,6 @@ export function LoginScreen() {
           </form>
         </div>
       </main>
-    </>
+    </div>
   );
 }

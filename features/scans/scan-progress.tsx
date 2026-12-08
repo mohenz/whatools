@@ -11,7 +11,7 @@ export function ScanProgress({ live, workerAlive, onCancel }: { live: Live; work
   const pct = live.total === 0 ? 0 : Math.round((live.done / live.total) * 100);
   const waiting = live.status === "대기";
   return (
-    <section aria-label="점검 진행 상태" className="flex flex-col gap-3 rounded-xl border bg-card p-4 md:p-6">
+    <section aria-label="점검 진행 상태" className="flex flex-col gap-3 rounded-lg border bg-card shadow-xs p-4 md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <ScanStatusBadge status={live.status} />

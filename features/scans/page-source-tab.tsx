@@ -51,7 +51,7 @@ export function PageSourceTab({ page, findings }: { page: ScanPage; findings: Fi
           </Button>
         </div>
       </div>
-      <ol tabIndex={0} aria-label="HTML 소스" className="overflow-x-auto rounded-xl border bg-card py-2 font-mono text-[13px] leading-5">
+      <ol tabIndex={0} aria-label="HTML 소스" className="overflow-x-auto rounded-lg border bg-card shadow-xs py-2 font-mono text-[13px] leading-5">
         {page.source.map((s) => {
           const mark = marks.get(s.line);
           return (

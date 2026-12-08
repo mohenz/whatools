@@ -66,7 +66,7 @@ export function ItemDetailScreen({ scanId, project, row, findings, initialFilter
         <p className="max-w-3xl">{rule.statement}</p>
       </section>
 
-      <Collapsible className="rounded-xl border bg-card">
+      <Collapsible className="rounded-lg border bg-card shadow-xs">
         <CollapsibleTrigger asChild>
           <Button type="button" variant="ghost" className="w-full justify-between px-4">
             이 항목은 무엇을 확인하나요

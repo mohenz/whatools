@@ -84,7 +84,7 @@ export function ProjectListScreen({ items, initialQuery, initialPage }: { items:
           ) : (
             <>
               {/* 데스크톱: 표 */}
-              <div className="hidden overflow-hidden rounded-xl border bg-card md:block">
+              <div className="hidden overflow-hidden rounded-lg border bg-card shadow-xs md:block">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -129,7 +129,7 @@ export function ProjectListScreen({ items, initialQuery, initialPage }: { items:
               {/* 모바일: 카드 목록 */}
               <ul className="flex flex-col gap-3 md:hidden">
                 {view.slice.map((item) => (
-                  <li key={item.project.id} className="flex flex-col gap-3 rounded-xl border bg-card p-4">
+                  <li key={item.project.id} className="flex flex-col gap-3 rounded-lg border bg-card shadow-xs p-4">
                     <Link href={`/projects/${item.project.id}`} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:no-underline">
                       {item.project.name}
                     </Link>

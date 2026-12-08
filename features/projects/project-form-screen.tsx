@@ -31,7 +31,7 @@ export function ProjectFormScreen({ mode, projectId, initial, roots, allowedHost
     <>
       <h1 className="text-2xl leading-[34px] font-bold">{isCreate ? "프로젝트 만들기" : "프로젝트 수정"}</h1>
 
-      <form onSubmit={form.submit} noValidate className="flex max-w-3xl flex-col gap-6 rounded-xl border bg-card p-4 text-card-foreground md:p-6">
+      <form onSubmit={form.submit} noValidate className="flex max-w-3xl flex-col gap-6 rounded-lg border bg-card shadow-xs p-4 text-card-foreground md:p-6">
         <div className="flex flex-col gap-2">
           <Label htmlFor="project-name">프로젝트 이름</Label>
           <Input
