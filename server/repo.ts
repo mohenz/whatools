@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { sourceWindows } from "@/lib/source-view";
 import { summarize, type Summary } from "@/lib/verdict";
 import { DEFAULT_VALUES, type ProjectFormValues } from "@/lib/project-form";
-import type { AllowedEntry, Finding, ManualCheck, Project, Scan, ScanPage, UserAccount } from "@/lib/types";
+import type { AllowedEntry, Finding, ManualCheck, Project, Scan, ScanPage } from "@/lib/types";
 import * as store from "./store";
 
 function displayTarget(v: ProjectFormValues): string {
@@ -115,14 +115,6 @@ export async function listAllowedHosts(): Promise<AllowedEntry[]> {
 export async function listAllowedFolders(): Promise<AllowedEntry[]> {
   await connection();
   return store.readAllowed("folders");
-}
-
-// ponytail: 사용자 계정(설계 v0.2 4장 users)은 로그인 구현 때 저장한다. 지금은 고정 목록
-export async function listUsers(): Promise<UserAccount[]> {
-  return [
-    { loginId: "kimminjun", role: "관리자", createdAt: "2026-11-01T09:00:00+09:00" },
-    { loginId: "leeseoyeon", role: "일반", createdAt: "2026-11-15T09:00:00+09:00" },
-  ];
 }
 
 // ── 변경 ──

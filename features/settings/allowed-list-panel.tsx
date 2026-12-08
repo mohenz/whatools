@@ -10,7 +10,6 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/u
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { formatDate } from "@/lib/format";
-import { CURRENT_USER } from "@/lib/mock/session";
 import type { AllowedEntry } from "@/lib/types";
 
 interface Props {
@@ -53,7 +52,7 @@ export function AllowedListPanel({ kind, initial, validate, deleteNote }: Props)
       inputRef.current?.focus();
       return;
     }
-    setItems((cur) => [...cur, { value: v, note: memo.trim(), createdBy: CURRENT_USER.name, createdAt: new Date().toISOString() }]);
+    setItems((cur) => [...cur, { value: v, note: memo.trim(), createdAt: new Date().toISOString() }]);
     setValue("");
     setMemo("");
     setError(undefined);
@@ -106,7 +105,6 @@ export function AllowedListPanel({ kind, initial, validate, deleteNote }: Props)
           columns={[
             { header: t.field, cell: (i) => i.value, mono: true },
             { header: "메모", cell: (i) => i.note || "-" },
-            { header: "등록자", cell: (i) => i.createdBy },
             { header: "등록일", cell: (i) => formatDate(i.createdAt) },
           ]}
           actions={(entry) => (

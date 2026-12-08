@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateFolderPath, validateHost, validateNewUser } from "./settings";
+import { validateFolderPath, validateHost } from "./settings";
 
 describe("validateHost", () => {
   it.each(["localhost:3060", "intranet.example", "192.168.0.14:8080"])("%s 허용", (v) => expect(validateHost(v)).toBeNull());
@@ -23,11 +23,4 @@ describe("validateFolderPath (허용 폴더 등록 거부 규칙)", () => {
     ["sites\\welfare-out", "상대 경로"],
     ["", "빈 값"],
   ])("%j 거부 (%s)", (v) => expect(validateFolderPath(v)).not.toBeNull());
-});
-
-describe("validateNewUser", () => {
-  it("올바른 입력은 오류가 없다", () => expect(validateNewUser({ loginId: "leeseoyeon", password: "temporary-pass-1" })).toEqual({}));
-  it("아이디와 비밀번호 규칙을 지킨다", () => {
-    expect(validateNewUser({ loginId: "Lee", password: "short" })).toEqual({ loginId: expect.any(String), password: expect.any(String) });
-  });
 });

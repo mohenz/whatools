@@ -22,18 +22,6 @@ export function validateFolderPath(value: string): string | null {
   return null;
 }
 
-export interface NewUserInput {
-  loginId: string;
-  password: string;
-}
-
-export function validateNewUser({ loginId, password }: NewUserInput): Partial<Record<keyof NewUserInput, string>> {
-  const e: Partial<Record<keyof NewUserInput, string>> = {};
-  if (!/^[a-z0-9]{4,20}$/.test(loginId.trim())) e.loginId = "아이디는 영문 소문자와 숫자 4~20자로 입력해 주세요.";
-  if (password.length < 10) e.password = "임시 비밀번호는 10자 이상으로 입력해 주세요.";
-  return e;
-}
-
-export const SETTINGS_TABS = ["users", "hosts", "folders"] as const;
+export const SETTINGS_TABS = ["hosts", "folders"] as const;
 export type SettingsTab = (typeof SETTINGS_TABS)[number];
 export const isSettingsTab = (v: string | undefined): v is SettingsTab => !!v && (SETTINGS_TABS as readonly string[]).includes(v);

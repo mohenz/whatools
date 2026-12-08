@@ -2,7 +2,6 @@ export type Verdict = "준수" | "위반" | "수동확인" | "해당없음";
 export type RuleMode = "자동" | "반자동" | "수동";
 export type TargetType = "주소" | "폴더";
 export type ScanStatus = "대기" | "수집 중" | "분석 중" | "완료" | "실패" | "취소";
-export type Role = "관리자" | "일반";
 
 export type RuleNo = string; // 예: "5.1.1"
 
@@ -76,15 +75,8 @@ export interface ManualCheck {
   memo: string;
 }
 
-export interface UserAccount {
-  loginId: string;
-  role: Role;
-  createdAt: string;
-}
-
 export interface AllowedEntry {
   value: string; // 호스트 또는 폴더 경로
   note: string;
-  createdBy: string;
   createdAt: string;
 }

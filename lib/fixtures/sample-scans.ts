@@ -9,7 +9,6 @@ import type {
   RuleResult,
   Scan,
   ScanPage,
-  UserAccount,
 } from "@/lib/types";
 
 type Edit = { fail?: number; manual?: number; pass?: number };
@@ -178,16 +177,11 @@ export const MANUAL_SEED: ManualCheck[] = [
   { ruleNo: "7.3.3", result: "위반", memo: "캡차 외 다른 인증 수단이 없음. 개발팀에 전달." },
 ];
 
-export const USERS: UserAccount[] = [
-  { loginId: "kimminjun", role: "관리자", createdAt: "2026-11-01T09:00:00+09:00" },
-  { loginId: "leeseoyeon", role: "일반", createdAt: "2026-11-15T09:00:00+09:00" },
-];
-
 export const ALLOWED_HOSTS: AllowedEntry[] = [
-  { value: "localhost:3060", note: "내 프로젝트 개발 서버", createdBy: "김민준", createdAt: "2026-12-01T09:00:00+09:00" },
+  { value: "localhost:3060", note: "내 프로젝트 개발 서버", createdAt: "2026-12-01T09:00:00+09:00" },
 ];
 
 export const ALLOWED_FOLDERS: AllowedEntry[] = [
-  { value: "D:\\sites\\welfare-out", note: "복지누리집 정적 산출물", createdBy: "김민준", createdAt: "2026-11-28T09:00:00+09:00" },
-  { value: "D:\\sites\\civic-guide", note: "시민참여 안내 페이지", createdBy: "김민준", createdAt: "2026-11-30T09:00:00+09:00" },
+  { value: "D:\\sites\\welfare-out", note: "복지누리집 정적 산출물", createdAt: "2026-11-28T09:00:00+09:00" },
+  { value: "D:\\sites\\civic-guide", note: "시민참여 안내 페이지", createdAt: "2026-11-30T09:00:00+09:00" },
 ];

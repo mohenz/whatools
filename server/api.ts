@@ -1,4 +1,3 @@
-import { CURRENT_USER } from "@/lib/mock/session";
 import { DEFAULT_VALUES, type ProjectFormValues } from "@/lib/project-form";
 
 export const json = (body: unknown, status = 200) => Response.json(body, { status });
@@ -13,9 +12,6 @@ export function crossOrigin(request: Request): boolean {
     return true;
   }
 }
-
-// ponytail: 실제 로그인·권한(설계 v0.2 4장 sessions)이 연결되기 전까지 고정 사용자를 쓴다.
-export const isAdmin = () => CURRENT_USER.role === "관리자";
 
 export async function readJsonBody(request: Request): Promise<Record<string, unknown> | null> {
   const text = await request.text();
