@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>프로젝트 · 웹 접근성 분석</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004369',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#005B8D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5D5B7D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DAD6FE',
+        'light-on-secondary-container': '#2F2D4C',
+        'light-tertiary': '#633300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#844703',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-destructive': '#BA1A1A',
+        'light-on-destructive': '#FFFFFF',
+        'light-destructive-container': '#FFDAD6',
+        'light-on-destructive-container': '#93000A',
+        'light-success': '#146C2E',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D3F3DA',
+        'light-on-success-container': '#0B461B',
+        'light-warning': '#7A4F01',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF0C7',
+        'light-on-warning-container': '#5C3A00',
+        'light-info': '#004E8C',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#DCEEFF',
+        'light-on-info-container': '#003563',
+        'light-muted': '#585F67',
+        'light-on-muted': '#FFFFFF',
+        'light-muted-container': '#E7E7F3',
+        'light-on-muted-container': '#41474F',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D8D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FE',
+        'light-surface-container': '#ECEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DDE3EC',
+        'light-on-surface-variant': '#41474F',
+        'light-outline': '#717880',
+        'light-outline-variant': '#C0C7D0',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#EFF0FC',
+        'light-inverse-primary': '#95CCFF',
+        'dark-primary': '#95CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#005B8D',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#C6C2EA',
+        'dark-on-secondary': '#2F2D4C',
+        'dark-secondary-container': '#4A4869',
+        'dark-on-secondary-container': '#E3DFFF',
+        'dark-tertiary': '#FFB77C',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#844703',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-destructive': '#FFB4AB',
+        'dark-on-destructive': '#690005',
+        'dark-destructive-container': '#93000A',
+        'dark-on-destructive-container': '#FFDAD6',
+        'dark-success': '#7CE095',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#0B461B',
+        'dark-on-success-container': '#D3F3DA',
+        'dark-warning': '#F5C451',
+        'dark-on-warning': '#3D2600',
+        'dark-warning-container': '#5C3A00',
+        'dark-on-warning-container': '#FEF0C7',
+        'dark-info': '#95CCFF',
+        'dark-on-info': '#003352',
+        'dark-info-container': '#004A75',
+        'dark-on-info-container': '#DCEEFF',
+        'dark-muted': '#A5ACB5',
+        'dark-on-muted': '#191B23',
+        'dark-muted-container': '#272A32',
+        'dark-on-muted-container': '#C0C7D0',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#363942',
+        'dark-surface-container-lowest': '#0B0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#41474F',
+        'dark-on-surface-variant': '#C0C7D0',
+        'dark-outline': '#8B919A',
+        'dark-outline-variant': '#41474F',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#156395',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '40px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { word-break: keep-all; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-spin { animation: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-sm focus:left-sm focus:z-50 focus:px-base focus:py-sm focus:rounded-md focus:bg-light-primary focus:text-light-on-primary dark:focus:bg-dark-primary dark:focus:text-dark-on-primary">
+      <span data-design-text-token="label-lg" class="font-label text-label-lg">본문 바로가기</span>
+    </a>
+
+    <!-- SC-00 공통 상단 바 -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+      <div class="max-w-6xl mx-auto px-base md:px-lg h-[64px] flex items-center justify-between gap-base">
+        <div class="flex items-center gap-lg">
+          <a href="#projects" class="inline-flex items-center gap-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded-sm">
+            <i data-lucide="shield-check" class="w-5 h-5 text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+            <span data-design-text-token="title-md" class="font-title text-title-md whitespace-nowrap">웹 접근성 분석</span>
+          </a>
+          <nav aria-label="주 메뉴" class="hidden sm:flex items-center gap-md">
+            <a href="#projects" aria-current="page" class="inline-flex items-center h-[36px] px-md rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">프로젝트</span>
+            </a>
+            <a href="#settings" class="inline-flex items-center h-[36px] px-md rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">설정</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <button id="theme-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="다크 테마로 전환" class="inline-flex items-center justify-center w-[44px] h-[44px] md:w-[40px] md:h-[40px] rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4" aria-hidden="true"></i>
+            <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden" aria-hidden="true"></i>
+          </button>
+
+          <div class="relative inline-block">
+            <button id="user-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu-list" class="inline-flex items-center gap-xs h-[44px] md:h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">김민준</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+            </button>
+            <ul role="menu" id="user-menu-list" hidden class="absolute right-0 mt-xs w-40 z-30 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low py-xs">
+              <li role="menuitem">
+                <a href="#logout" class="flex items-center gap-sm px-md py-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                  <i data-lucide="log-out" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">로그아웃</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-base md:px-lg py-lg md:py-xl flex flex-col gap-lg">
+      <!-- 제목 + 프로젝트 만들기(primary) -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-base">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+          프로젝트
+        </h1>
+        <a href="#new-project" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm h-[48px] md:h-[40px] px-base rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+          <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">프로젝트 만들기</span>
+        </a>
+      </div>
+
+      <!-- 검색 입력 1개 (보이는 Label) -->
+      <div class="flex flex-col gap-xs max-w-md">
+        <label for="project-search" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          프로젝트 검색
+        </label>
+        <div class="relative flex items-center">
+          <i data-lucide="search" class="w-4 h-4 absolute left-md text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none" aria-hidden="true"></i>
+          <input id="project-search" type="search" placeholder="프로젝트 이름 또는 주소 입력" class="w-full h-[44px] md:h-[36px] pl-xl pr-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+        </div>
+      </div>
+
+      <!-- 데스크톱 표 -->
+      <div data-component-id="table-compact" data-component-type="table" data-component-variant="compact" class="hidden md:block w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden">
+        <table class="w-full border-collapse text-left">
+          <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <tr>
+              <th scope="col" class="py-md px-base text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">이름</span>
+              </th>
+              <th scope="col" class="py-md px-base text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">점검 대상</span>
+              </th>
+              <th scope="col" class="py-md px-base text-light-on-surface-variant dark:text-dark-on-surface-variant w-40">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">최근 점검</span>
+              </th>
+              <th scope="col" class="py-md px-base text-right text-light-on-surface-variant dark:text-dark-on-surface-variant w-24">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">준수율</span>
+              </th>
+              <th scope="col" class="py-md px-base text-right text-light-on-surface-variant dark:text-dark-on-surface-variant w-24">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">위반</span>
+              </th>
+              <th scope="col" class="py-md px-base text-light-on-surface-variant dark:text-dark-on-surface-variant w-32">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">상태</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="projects-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant"></tbody>
+        </table>
+      </div>
+
+      <!-- 모바일 카드 목록 -->
+      <div id="projects-cards" class="flex flex-col gap-md md:hidden"></div>
+
+      <!-- 빈 검색 결과 상태 -->
+      <div id="projects-empty" hidden class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-xl text-center flex flex-col items-center gap-md">
+        <i data-lucide="folder-search" class="w-6 h-6 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          검색 조건에 맞는 프로젝트가 없습니다.
+        </p>
+      </div>
+
+      <!-- 페이지네이션 -->
+      <nav aria-label="페이지 이동" class="flex items-center justify-between pt-sm">
+        <span id="pagination-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+          1 – 4 / 4
+        </span>
+        <div class="flex items-center gap-xs">
+          <button type="button" disabled aria-label="이전 페이지" class="inline-flex items-center justify-center w-[40px] h-[36px] rounded-md border border-light-outline-variant dark:border-dark-outline-variant opacity-50 cursor-not-allowed">
+            <i data-lucide="chevron-left" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <span aria-current="page" class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg tabular-nums">1</span>
+          <button type="button" disabled aria-label="다음 페이지" class="inline-flex items-center justify-center w-[40px] h-[36px] rounded-md border border-light-outline-variant dark:border-dark-outline-variant opacity-50 cursor-not-allowed">
+            <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
+    </main>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        name: '행복시청 누리집',
+        type: '주소',
+        target: 'https://www.haengbok.example',
+        date: '2026년 12월 8일',
+        rate: '72%',
+        fail: '7항목',
+        status: '완료'
+      },
+      {
+        name: '한마음복지관 정적 누리집 산출물',
+        type: '폴더',
+        target: '복지/소식',
+        date: '2026년 12월 1일',
+        rate: '58%',
+        fail: '11항목',
+        status: '완료'
+      },
+      {
+        name: '서울북부 도서관 통합 예약 및 자료 검색 누리집 개편안',
+        type: '주소',
+        target: 'https://library.seoul-north.example/reserve/main',
+        date: '2026년 12월 8일',
+        rate: '-',
+        fail: '-',
+        status: '분석 중'
+      },
+      {
+        name: '공공데이터 활용 안내 포털',
+        type: '주소',
+        target: 'https://data.haengbok.example',
+        date: '점검 전',
+        rate: '-',
+        fail: '-',
+        status: '대기'
+      }
+    ];
+
+    function targetBadge(type) {
+      const icon = type === '주소' ? 'globe' : 'folder';
+      return `<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"><i data-lucide="${icon}" class="w-4 h-4" aria-hidden="true"></i><span data-design-text-token="label-sm" class="font-label text-label-sm">${type}</span></span>`;
+    }
+
+    function stateBadge(status) {
+      if (status === '완료') {
+        return `<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container"><i data-lucide="circle-check" class="w-4 h-4" aria-hidden="true"></i><span data-design-text-token="label-sm" class="font-label text-label-sm">완료</span></span>`;
+      }
+      if (status === '분석 중') {
+        return `<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-info-container text-light-on-info-container dark:bg-dark-info-container dark:text-dark-on-info-container"><i data-lucide="loader-circle" class="w-4 h-4 animate-spin" aria-hidden="true"></i><span data-design-text-token="label-sm" class="font-label text-label-sm">분석 중</span></span>`;
+      }
+      return `<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant"><i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i><span data-design-text-token="label-sm" class="font-label text-label-sm">점검 전</span></span>`;
+    }
+
+    function renderProjects(query = '') {
+      const q = query.trim().toLowerCase();
+      const filtered = PROJECTS.filter((p) => p.name.toLowerCase().includes(q) || p.target.toLowerCase().includes(q));
+      const tbody = document.getElementById('projects-tbody');
+      const cards = document.getElementById('projects-cards');
+      const empty = document.getElementById('projects-empty');
+      const count = document.getElementById('pagination-count');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        cards.innerHTML = '';
+        empty.removeAttribute('hidden');
+        count.textContent = '0 / 0';
+        lucide.createIcons();
+        return;
+      }
+
+      empty.setAttribute('hidden', '');
+      count.textContent = `1 – ${filtered.length} / ${filtered.length}`;
+
+      tbody.innerHTML = filtered.map((p) => `
+        <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <td class="py-md px-base">
+            <a href="#result-${encodeURIComponent(p.name)}" class="text-light-primary dark:text-dark-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md">${p.name}</span>
+            </a>
+          </td>
+          <td class="py-md px-base">
+            <div class="flex items-center gap-sm">
+              ${targetBadge(p.type)}
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant break-all">${p.target}</span>
+            </div>
+          </td>
+          <td class="py-md px-base tabular-nums">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${p.date}</span>
+          </td>
+          <td class="py-md px-base text-right tabular-nums">
+            <span data-design-text-token="body-md" class="font-body text-body-md">${p.rate}</span>
+          </td>
+          <td class="py-md px-base text-right tabular-nums">
+            <span data-design-text-token="body-md" class="font-body text-body-md">${p.fail}</span>
+          </td>
+          <td class="py-md px-base">${stateBadge(p.status)}</td>
+        </tr>
+      `).join('');
+
+      cards.innerHTML = filtered.map((p) => `
+        <article class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-base flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-sm">
+            <a href="#result-${encodeURIComponent(p.name)}" class="text-light-primary dark:text-dark-primary hover:underline min-h-[44px] inline-flex items-center">
+              <span data-design-text-token="title-md" class="font-title text-title-md">${p.name}</span>
+            </a>
+            ${stateBadge(p.status)}
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            ${targetBadge(p.type)}
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant break-all">${p.target}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-base pt-xs border-t border-light-outline-variant dark:border-dark-outline-variant tabular-nums">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${p.date}</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">준수율 ${p.rate}</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">위반 ${p.fail}</span>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProjects();
+      document.getElementById('project-search').addEventListener('input', (e) => renderProjects(e.target.value));
+
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const moon = document.getElementById('theme-icon-moon');
+      const sun = document.getElementById('theme-icon-sun');
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        themeBtn.setAttribute('aria-label', isDark ? '라이트 테마로 전환' : '다크 테마로 전환');
+        moon.classList.toggle('hidden', isDark);
+        sun.classList.toggle('hidden', !isDark);
+      });
+
+      const userBtn = document.getElementById('user-menu-btn');
+      const userList = document.getElementById('user-menu-list');
+      userBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = !userList.hasAttribute('hidden');
+        if (open) { userList.setAttribute('hidden', ''); userBtn.setAttribute('aria-expanded', 'false'); }
+        else { userList.removeAttribute('hidden'); userBtn.setAttribute('aria-expanded', 'true'); }
+      });
+      document.addEventListener('click', () => {
+        userList.setAttribute('hidden', '');
+        userBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+
+
+</body></html>

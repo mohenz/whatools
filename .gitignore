@@ -1,0 +1,18 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+local
+.env*
+!.env.example
+
+# 공개 저장소에 올리지 않는 자료
+# - K-WAH: 한국정보화진흥원의 프로그램 파일(실행 파일·DLL·라이선스/식별 파일·DRM 문서). 재배포 권한 없음
+# - PDF: KS 표준 지침서와 한국지능정보사회진흥원 제작기법(저작권, 인용 시 출처 표기 조건)
+# - stitch_.zip: design/ 폴더와 같은 내용의 중복
+docs/K-WAH*/
+docs/*.pdf
+stitch_.zip
+
+# 테스트 실행 결과 캐시
+.vitest

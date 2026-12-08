@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>프로젝트 만들기 · 웹 접근성 분석</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004369',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#005B8D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5D5B7D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DAD6FE',
+        'light-on-secondary-container': '#2F2D4C',
+        'light-tertiary': '#633300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#844703',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-destructive': '#BA1A1A',
+        'light-on-destructive': '#FFFFFF',
+        'light-destructive-container': '#FFDAD6',
+        'light-on-destructive-container': '#93000A',
+        'light-success': '#146C2E',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D3F3DA',
+        'light-on-success-container': '#0B461B',
+        'light-warning': '#7A4F01',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF0C7',
+        'light-on-warning-container': '#5C3A00',
+        'light-info': '#004E8C',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#DCEEFF',
+        'light-on-info-container': '#003563',
+        'light-muted': '#585F67',
+        'light-on-muted': '#FFFFFF',
+        'light-muted-container': '#E7E7F3',
+        'light-on-muted-container': '#41474F',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D8D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FE',
+        'light-surface-container': '#ECEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DDE3EC',
+        'light-on-surface-variant': '#41474F',
+        'light-outline': '#717880',
+        'light-outline-variant': '#C0C7D0',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#EFF0FC',
+        'light-inverse-primary': '#95CCFF',
+        'dark-primary': '#95CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#005B8D',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#C6C2EA',
+        'dark-on-secondary': '#2F2D4C',
+        'dark-secondary-container': '#4A4869',
+        'dark-on-secondary-container': '#E3DFFF',
+        'dark-tertiary': '#FFB77C',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#844703',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-destructive': '#FFB4AB',
+        'dark-on-destructive': '#690005',
+        'dark-destructive-container': '#93000A',
+        'dark-on-destructive-container': '#FFDAD6',
+        'dark-success': '#7CE095',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#0B461B',
+        'dark-on-success-container': '#D3F3DA',
+        'dark-warning': '#F5C451',
+        'dark-on-warning': '#3D2600',
+        'dark-warning-container': '#5C3A00',
+        'dark-on-warning-container': '#FEF0C7',
+        'dark-info': '#95CCFF',
+        'dark-on-info': '#003352',
+        'dark-info-container': '#004A75',
+        'dark-on-info-container': '#DCEEFF',
+        'dark-muted': '#A5ACB5',
+        'dark-on-muted': '#191B23',
+        'dark-muted-container': '#272A32',
+        'dark-on-muted-container': '#C0C7D0',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#363942',
+        'dark-surface-container-lowest': '#0B0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#41474F',
+        'dark-on-surface-variant': '#C0C7D0',
+        'dark-outline': '#8B919A',
+        'dark-outline-variant': '#41474F',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#156395',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '40px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { word-break: keep-all; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-sm focus:left-sm focus:z-50 focus:px-base focus:py-sm focus:rounded-md focus:bg-light-primary focus:text-light-on-primary dark:focus:bg-dark-primary dark:focus:text-dark-on-primary">
+      <span data-design-text-token="label-lg" class="font-label text-label-lg">본문 바로가기</span>
+    </a>
+
+    <!-- SC-00 공통 상단 바 -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+      <div class="max-w-6xl mx-auto px-base md:px-lg h-[64px] flex items-center justify-between gap-base">
+        <div class="flex items-center gap-lg">
+          <a href="#projects" class="inline-flex items-center gap-sm text-light-on-surface dark:text-dark-on-surface rounded-sm">
+            <i data-lucide="shield-check" class="w-5 h-5 text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+            <span data-design-text-token="title-md" class="font-title text-title-md whitespace-nowrap">웹 접근성 분석</span>
+          </a>
+          <nav aria-label="주 메뉴" class="hidden sm:flex items-center gap-md">
+            <a href="#projects" aria-current="page" class="inline-flex items-center h-[36px] px-md rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">프로젝트</span>
+            </a>
+            <a href="#settings" class="inline-flex items-center h-[36px] px-md rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">설정</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <button id="theme-toggle-btn" type="button" aria-label="다크 테마로 전환" class="inline-flex items-center justify-center w-[44px] h-[44px] md:w-[40px] md:h-[40px] rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+            <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4" aria-hidden="true"></i>
+            <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden" aria-hidden="true"></i>
+          </button>
+          <span class="inline-flex items-center h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">김민준</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="flex-1 max-w-3xl w-full mx-auto px-base md:px-lg py-lg md:py-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between gap-md">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+          프로젝트 만들기
+        </h1>
+      </div>
+
+      <form id="project-form" novalidate class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg flex flex-col gap-lg">
+        <!-- 프로젝트 이름 -->
+        <div class="flex flex-col gap-xs">
+          <label for="project-name" data-design-text-token="label-lg" class="font-label text-label-lg">
+            프로젝트 이름
+          </label>
+          <input id="project-name" type="text" required value="행복시청 누리집" class="h-[44px] md:h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+        </div>
+
+        <!-- 점검 대상 종류 RadioGroup (KWCAG 7.2.1: 같은 폼 안에서 대상 필드만 전환) -->
+        <fieldset class="flex flex-col gap-sm">
+          <legend data-design-text-token="label-lg" class="font-label text-label-lg mb-xs">점검 대상 종류</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+            <label class="flex items-center gap-sm min-h-[44px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+              <input type="radio" name="targetType" value="url" checked class="text-light-primary dark:text-dark-primary focus:ring-light-primary">
+              <i data-lucide="globe" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md">웹사이트 주소</span>
+            </label>
+            <label class="flex items-center gap-sm min-h-[44px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+              <input type="radio" name="targetType" value="folder" class="text-light-primary dark:text-dark-primary focus:ring-light-primary">
+              <i data-lucide="folder" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md">서버 폴더</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 종류 변경 알림 -->
+        <div id="type-announce" aria-live="polite" class="sr-only"></div>
+
+        <!-- 웹사이트 주소 필드 -->
+        <div id="url-fields" class="flex flex-col gap-sm">
+          <label for="start-url" data-design-text-token="label-lg" class="font-label text-label-lg">
+            시작 주소
+          </label>
+          <div class="flex items-center gap-sm">
+            <input id="start-url" type="url" value="https://www.haengbok.example" class="flex-1 h-[44px] md:h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-sm focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <button type="button" class="h-[44px] md:h-[36px] px-md rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">삭제</span>
+            </button>
+          </div>
+          <div>
+            <button type="button" class="inline-flex items-center gap-xs h-[44px] md:h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">주소 추가</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 서버 폴더 필드 -->
+        <div id="folder-fields" hidden class="flex flex-col gap-base">
+          <div class="flex items-start gap-sm p-md rounded-md bg-light-info-container text-light-on-info-container dark:bg-dark-info-container dark:text-dark-on-info-container">
+            <i data-lucide="info" class="w-4 h-4 shrink-0 mt-xs" aria-hidden="true"></i>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm">
+              이 서버의 폴더에 있는 HTML 파일만 점검합니다. PHP·JSP처럼 서버에서 실행해야 완성되는 파일은 점검할 수 없습니다.
+            </p>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="allowed-folder" data-design-text-token="label-lg" class="font-label text-label-lg">허용 폴더</label>
+            <select id="allowed-folder" class="h-[44px] md:h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container">
+              <option>복지누리집 정적 산출물</option>
+              <option>시민참여 안내 페이지</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-base">
+            <div class="flex flex-col gap-xs">
+              <label for="sub-path" data-design-text-token="label-lg" class="font-label text-label-lg">하위 경로 (선택)</label>
+              <input id="sub-path" type="text" value="복지/소식" class="h-[44px] md:h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="entry-file" data-design-text-token="label-lg" class="font-label text-label-lg">시작 파일</label>
+              <input id="entry-file" type="text" value="index.html" class="h-[44px] md:h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-sm">
+            </div>
+          </div>
+        </div>
+
+        <!-- 상세 옵션 (Collapsible, 기본 접힘) -->
+        <div class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-base">
+          <button id="advanced-toggle" type="button" aria-expanded="false" aria-controls="advanced-panel" class="w-full flex items-center justify-between py-sm text-left min-h-[44px]">
+            <span data-design-text-token="title-md" class="font-title text-title-md">상세 옵션</span>
+            <i id="advanced-chevron" data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+          </button>
+
+          <div id="advanced-panel" hidden class="pt-md flex flex-col gap-base">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-base">
+              <div class="flex flex-col gap-xs">
+                <label for="opt-depth" data-design-text-token="label-lg" class="font-label text-label-lg">수집 깊이 (1~20)</label>
+                <div class="flex items-center gap-sm">
+                  <input id="opt-depth" type="number" min="1" max="20" value="3" class="w-24 h-[44px] md:h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container tabular-nums">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">단계</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="opt-pages" data-design-text-token="label-lg" class="font-label text-label-lg">최대 페이지 수 (1~500)</label>
+                <div class="flex items-center gap-sm">
+                  <input id="opt-pages" type="number" min="1" max="500" value="50" class="w-24 h-[44px] md:h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container tabular-nums">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">쪽</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="opt-timeout" data-design-text-token="label-lg" class="font-label text-label-lg">페이지 응답 대기 (10~60)</label>
+                <div class="flex items-center gap-sm">
+                  <input id="opt-timeout" type="number" min="10" max="60" value="30" class="w-24 h-[44px] md:h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container tabular-nums">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">초</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="opt-board" data-design-text-token="label-lg" class="font-label text-label-lg">같은 게시판형 페이지 수</label>
+                <div class="flex items-center gap-sm">
+                  <input id="opt-board" type="number" min="0" max="10" value="3" class="w-24 h-[44px] md:h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container tabular-nums">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">쪽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="opt-exclude" data-design-text-token="label-lg" class="font-label text-label-lg">제외 주소</label>
+              <textarea id="opt-exclude" rows="2" placeholder="/archive/" class="px-md py-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-sm"></textarea>
+              <label class="inline-flex items-center gap-sm min-h-[44px] cursor-pointer">
+                <input type="checkbox" checked class="rounded-sm text-light-primary dark:text-dark-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md">하위 경로 포함</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 결정 대기 선택 요소: 허락 범위 확인 체크박스 -->
+        <div class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-base">
+          <label class="flex items-start gap-sm min-h-[44px] cursor-pointer">
+            <input type="checkbox" class="mt-xs rounded-sm text-light-primary dark:text-dark-primary">
+            <span data-design-text-token="body-md" class="font-body text-body-md">점검 대상 사이트의 관리 주체가 허락한 범위에서만 점검합니다.</span>
+          </label>
+        </div>
+
+        <!-- 하단 버튼 -->
+        <div class="flex flex-wrap items-center justify-between gap-md pt-sm">
+          <button id="delete-btn" type="button" class="h-[44px] md:h-[36px] px-md rounded-md text-light-destructive dark:text-dark-destructive hover:bg-light-destructive-container dark:hover:bg-dark-destructive-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">프로젝트 삭제</span>
+          </button>
+
+          <div class="flex items-center gap-sm">
+            <a href="#projects" class="inline-flex items-center justify-center h-[44px] md:h-[36px] px-md rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">취소</span>
+            </a>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center h-[48px] md:h-[40px] px-base rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">프로젝트 생성</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <!-- 삭제 확인 AlertDialog -->
+    <div id="delete-dialog" role="alertdialog" aria-modal="true" aria-labelledby="delete-dialog-title" hidden class="fixed inset-0 z-50 flex items-center justify-center p-base bg-light-on-surface/50 dark:bg-dark-surface-container-lowest/70">
+      <div class="w-full max-w-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg flex flex-col gap-base">
+        <h2 id="delete-dialog-title" data-design-text-token="headline-md" class="font-headline text-headline-md">프로젝트를 삭제할까요?</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          이 프로젝트와 지금까지 저장된 점검 이력이 모두 삭제되며 되돌릴 수 없습니다.
+        </p>
+        <div class="flex items-center justify-end gap-sm pt-sm">
+          <button id="delete-cancel" type="button" class="h-[44px] md:h-[36px] px-md rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">취소</span>
+          </button>
+          <button id="delete-confirm" type="button" class="h-[44px] md:h-[36px] px-base rounded-md bg-light-destructive text-light-on-destructive dark:bg-dark-destructive dark:text-dark-on-destructive">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">프로젝트 삭제</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const moon = document.getElementById('theme-icon-moon');
+      const sun = document.getElementById('theme-icon-sun');
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        themeBtn.setAttribute('aria-label', isDark ? '라이트 테마로 전환' : '다크 테마로 전환');
+        moon.classList.toggle('hidden', isDark);
+        sun.classList.toggle('hidden', !isDark);
+      });
+
+      const urlFields = document.getElementById('url-fields');
+      const folderFields = document.getElementById('folder-fields');
+      const announce = document.getElementById('type-announce');
+      document.querySelectorAll('input[name="targetType"]').forEach((r) => {
+        r.addEventListener('change', (e) => {
+          const isUrl = e.target.value === 'url';
+          if (isUrl) {
+            urlFields.removeAttribute('hidden');
+            folderFields.setAttribute('hidden', '');
+            announce.textContent = '웹사이트 주소 입력 필드로 전환되었습니다.';
+          } else {
+            folderFields.removeAttribute('hidden');
+            urlFields.setAttribute('hidden', '');
+            announce.textContent = '서버 폴더 선택 필드로 전환되었습니다.';
+          }
+        });
+      });
+
+      const advToggle = document.getElementById('advanced-toggle');
+      const advPanel = document.getElementById('advanced-panel');
+      const advChevron = document.getElementById('advanced-chevron');
+      advToggle.addEventListener('click', () => {
+        const open = advToggle.getAttribute('aria-expanded') === 'true';
+        advToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+        if (open) {
+          advPanel.setAttribute('hidden', '');
+          advChevron.setAttribute('data-lucide', 'chevron-down');
+        } else {
+          advPanel.removeAttribute('hidden');
+          advChevron.setAttribute('data-lucide', 'chevron-up');
+        }
+        lucide.createIcons();
+      });
+
+      const delBtn = document.getElementById('delete-btn');
+      const delDialog = document.getElementById('delete-dialog');
+      const delCancel = document.getElementById('delete-cancel');
+      const delConfirm = document.getElementById('delete-confirm');
+      delBtn.addEventListener('click', () => { delDialog.removeAttribute('hidden'); delCancel.focus(); });
+      delCancel.addEventListener('click', () => { delDialog.setAttribute('hidden', ''); delBtn.focus(); });
+      delConfirm.addEventListener('click', () => { delDialog.setAttribute('hidden', ''); });
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,890 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>점검 결과 · 행복시청 누리집 · 웹 접근성 분석</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004369',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#005B8D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5D5B7D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DAD6FE',
+        'light-on-secondary-container': '#2F2D4C',
+        'light-tertiary': '#633300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#844703',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-destructive': '#BA1A1A',
+        'light-on-destructive': '#FFFFFF',
+        'light-destructive-container': '#FFDAD6',
+        'light-on-destructive-container': '#93000A',
+        'light-success': '#146C2E',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D3F3DA',
+        'light-on-success-container': '#0B461B',
+        'light-warning': '#7A4F01',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF0C7',
+        'light-on-warning-container': '#5C3A00',
+        'light-info': '#004E8C',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#DCEEFF',
+        'light-on-info-container': '#003563',
+        'light-muted': '#585F67',
+        'light-on-muted': '#FFFFFF',
+        'light-muted-container': '#E7E7F3',
+        'light-on-muted-container': '#41474F',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D8D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FE',
+        'light-surface-container': '#ECEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DDE3EC',
+        'light-on-surface-variant': '#41474F',
+        'light-outline': '#717880',
+        'light-outline-variant': '#C0C7D0',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#EFF0FC',
+        'light-inverse-primary': '#95CCFF',
+        'dark-primary': '#95CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#005B8D',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#C6C2EA',
+        'dark-on-secondary': '#2F2D4C',
+        'dark-secondary-container': '#4A4869',
+        'dark-on-secondary-container': '#E3DFFF',
+        'dark-tertiary': '#FFB77C',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#844703',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-destructive': '#FFB4AB',
+        'dark-on-destructive': '#690005',
+        'dark-destructive-container': '#93000A',
+        'dark-on-destructive-container': '#FFDAD6',
+        'dark-success': '#7CE095',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#0B461B',
+        'dark-on-success-container': '#D3F3DA',
+        'dark-warning': '#F5C451',
+        'dark-on-warning': '#3D2600',
+        'dark-warning-container': '#5C3A00',
+        'dark-on-warning-container': '#FEF0C7',
+        'dark-info': '#95CCFF',
+        'dark-on-info': '#003352',
+        'dark-info-container': '#004A75',
+        'dark-on-info-container': '#DCEEFF',
+        'dark-muted': '#A5ACB5',
+        'dark-on-muted': '#191B23',
+        'dark-muted-container': '#272A32',
+        'dark-on-muted-container': '#C0C7D0',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#363942',
+        'dark-surface-container-lowest': '#0B0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#41474F',
+        'dark-on-surface-variant': '#C0C7D0',
+        'dark-outline': '#8B919A',
+        'dark-outline-variant': '#41474F',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#156395',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '40px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html {
+      word-break: keep-all;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-spin {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div id="app-root" class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- 본문 바로가기 링크 (KWCAG 6.4.1) -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-sm focus:left-sm focus:z-50 focus:px-base focus:py-sm focus:rounded-md focus:bg-light-primary focus:text-light-on-primary dark:focus:bg-dark-primary dark:focus:text-dark-on-primary focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-light-primary dark:focus:outline-dark-primary">
+      <span data-design-text-token="label-lg" class="font-label text-label-lg">본문 바로가기</span>
+    </a>
+
+    <!-- SC-00 공통 상단 바 (사이드바 없음) -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+      <div class="max-w-6xl mx-auto px-base md:px-lg h-[64px] flex items-center justify-between gap-base">
+        <div class="flex items-center gap-lg">
+          <a href="#projects" class="inline-flex items-center gap-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded-sm">
+            <i data-lucide="shield-check" class="w-[20px] h-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+            <span data-design-text-token="title-md" class="font-title text-title-md whitespace-nowrap">웹 접근성 분석</span>
+          </a>
+
+          <nav aria-label="주 메뉴" class="hidden sm:flex items-center gap-md">
+            <a href="#projects" aria-current="page" class="inline-flex items-center h-[36px] px-md rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">프로젝트</span>
+            </a>
+            <a href="#settings" class="inline-flex items-center h-[36px] px-md rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">설정</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <!-- 테마 전환 버튼 (라이트 / 다크) -->
+          <button id="theme-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="다크 테마로 전환" class="inline-flex items-center justify-center w-[44px] h-[44px] md:w-[40px] md:h-[40px] rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change">
+            <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4" aria-hidden="true"></i>
+            <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden" aria-hidden="true"></i>
+          </button>
+
+          <!-- 사용자 메뉴 Dropdown -->
+          <div data-component-id="dropdown-menu-standard" data-component-type="dropdown-menu" data-component-variant="standard" class="relative inline-block">
+            <button id="user-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu-list" class="inline-flex items-center gap-xs h-[44px] md:h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">김민준</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+            </button>
+            <ul role="menu" id="user-menu-list" hidden class="absolute right-0 mt-xs w-40 z-30 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low py-xs">
+              <li role="menuitem">
+                <a href="#logout" class="flex items-center gap-sm px-md py-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                  <i data-lucide="log-out" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">로그아웃</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 본문 -->
+    <main id="main-content" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-base md:px-lg py-lg md:py-xl flex flex-col gap-lg">
+      <!-- 1. 화면 제목 + 주요 행동(primary 1개) + 보고서 내려받기 -->
+      <section aria-labelledby="page-title" class="flex flex-col gap-md">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-base">
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h1 id="page-title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                행복시청 누리집
+              </h1>
+              <!-- 점검 대상 종류 배지 -->
+              <span data-component-id="badge-muted" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <i data-lucide="globe" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">주소</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono">
+              https://www.haengbok.example
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <!-- Primary 버튼 (화면당 1개) -->
+            <button id="recheck-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm h-[48px] md:h-[40px] px-base rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary transition-opacity duration-state-change">
+              <i data-lucide="rotate-cw" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">다시 점검</span>
+            </button>
+
+            <!-- 보고서 내려받기 DropdownMenu -->
+            <div data-component-id="dropdown-menu-standard" data-component-type="dropdown-menu" data-component-variant="standard" class="relative inline-block">
+              <button id="report-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="report-menu-list" class="inline-flex items-center justify-center gap-sm h-[44px] md:h-[36px] px-base rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change">
+                <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">보고서 내려받기</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+              </button>
+              <ul role="menu" id="report-menu-list" hidden class="absolute right-0 mt-xs w-48 z-30 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low py-xs">
+                <li role="menuitem">
+                  <button type="button" data-report-format="HTML" class="w-full text-left flex items-center gap-sm px-md py-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                    <i data-lucide="file-code" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">HTML 보고서</span>
+                  </button>
+                </li>
+                <li role="menuitem">
+                  <button type="button" data-report-format="CSV" class="w-full text-left flex items-center gap-sm px-md py-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                    <i data-lucide="file-spreadsheet" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">CSV 데이터</span>
+                  </button>
+                </li>
+                <li role="menuitem">
+                  <button type="button" data-report-format="JSON" class="w-full text-left flex items-center gap-sm px-md py-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                    <i data-lucide="braces" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">JSON 원본</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 점검 선택 (링크 항목 DropdownMenu) + 보조 링크 -->
+        <div class="flex flex-wrap items-center justify-between gap-md pt-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-wrap items-center gap-md">
+            <div class="relative inline-block">
+              <button id="history-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="history-menu-list" class="inline-flex items-center gap-sm h-[44px] md:h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">점검 이력:</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">2026년 12월 8일 14:20</span>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container">
+                  <i data-lucide="circle-check" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">완료</span>
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+              </button>
+              <!-- KWCAG 7.2.1: 선택만으로 이동 금지, 링크 항목을 눌러 이동 -->
+              <ul role="menu" id="history-menu-list" hidden class="absolute left-0 mt-xs w-72 z-30 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low py-xs">
+                <li role="menuitem">
+                  <a href="#audit-20261208" class="flex items-center justify-between px-md py-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+                    <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">2026년 12월 8일 14:20</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">현재</span>
+                  </a>
+                </li>
+                <li role="menuitem">
+                  <a href="#audit-20261201" class="flex items-center justify-between px-md py-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                    <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">2026년 12월 1일 09:45</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">준수율 68%</span>
+                  </a>
+                </li>
+                <li role="menuitem">
+                  <a href="#audit-20261124" class="flex items-center justify-between px-md py-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                    <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">2026년 11월 24일 17:10</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">준수율 64%</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-base">
+            <a href="#edit-project" class="inline-flex items-center gap-xs h-[44px] md:h-[36px] px-sm text-light-primary dark:text-dark-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded-sm">
+              <i data-lucide="settings-2" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">프로젝트 수정</span>
+            </a>
+            <a href="#manual-audit" class="inline-flex items-center gap-xs h-[44px] md:h-[36px] px-sm text-light-primary dark:text-dark-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded-sm">
+              <i data-lucide="clipboard-check" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">수동 점검 (6)</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 요약 한 줄 (완료 상태) / 진행 표시 (진행 중 상태) -->
+      <section aria-label="점검 요약" class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-base md:px-lg md:py-base">
+        <!-- 완료 상태 요약 한 줄 -->
+        <div id="summary-completed" class="flex flex-col gap-xs">
+          <div class="flex flex-wrap items-baseline gap-x-md gap-y-xs">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              준수율 72% <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">(준수 18 / 판정 25)</span>
+            </p>
+            <span class="text-light-outline-variant dark:text-dark-outline-variant" aria-hidden="true">·</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-destructive dark:text-dark-destructive tabular-nums">
+              위반 7항목
+            </p>
+            <span class="text-light-outline-variant dark:text-dark-outline-variant" aria-hidden="true">·</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-info dark:text-dark-info tabular-nums">
+              수동확인 6항목
+            </p>
+            <span class="text-light-outline-variant dark:text-dark-outline-variant" aria-hidden="true">·</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+              31쪽 점검
+            </p>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            준수율 = 준수 항목 ÷ (준수 + 위반 항목)이며, 사람이 확인해야 하는 수동확인 항목은 분모에서 제외합니다.
+          </p>
+        </div>
+
+        <!-- 진행 중 상태 (다시 점검 클릭 시 전환) -->
+        <div id="summary-progress" hidden class="flex flex-col gap-sm" aria-live="polite">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-info-container text-light-on-info-container dark:bg-dark-info-container dark:text-dark-on-info-container">
+                <i data-lucide="loader-circle" class="w-4 h-4 animate-spin" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">분석 중</span>
+              </span>
+              <span id="progress-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                12 / 31쪽 점검 중…
+              </span>
+            </div>
+            <button id="cancel-audit-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center h-[36px] px-md rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">점검 취소</span>
+            </button>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="12" aria-valuemin="0" aria-valuemax="31" aria-label="점검 진행률">
+            <div id="progress-bar" class="h-full bg-light-primary dark:bg-dark-primary rounded-full" style="width: 39%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 판정 필터 (ToggleGroup 버튼 그룹, 모바일 줄바꿈 허용) -->
+      <section aria-label="판정 필터" class="flex flex-wrap items-center justify-between gap-md">
+        <div role="group" aria-label="판정별 필터" class="flex flex-wrap items-center gap-sm">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-btn inline-flex items-center gap-xs h-[44px] md:h-[36px] px-md rounded-full border border-light-primary dark:border-dark-primary bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">전체</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums opacity-90">33</span>
+          </button>
+          <button type="button" data-filter="위반" aria-pressed="false" class="filter-btn inline-flex items-center gap-xs h-[44px] md:h-[36px] px-md rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <i data-lucide="circle-x" class="w-4 h-4 text-light-destructive dark:text-dark-destructive" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">위반</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">7</span>
+          </button>
+          <button type="button" data-filter="수동확인" aria-pressed="false" class="filter-btn inline-flex items-center gap-xs h-[44px] md:h-[36px] px-md rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <i data-lucide="eye" class="w-4 h-4 text-light-info dark:text-dark-info" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">수동확인</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">6</span>
+          </button>
+          <button type="button" data-filter="준수" aria-pressed="false" class="filter-btn inline-flex items-center gap-xs h-[44px] md:h-[36px] px-md rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <i data-lucide="circle-check" class="w-4 h-4 text-light-success dark:text-dark-success" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">준수</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">18</span>
+          </button>
+          <button type="button" data-filter="해당없음" aria-pressed="false" class="filter-btn inline-flex items-center gap-xs h-[44px] md:h-[36px] px-md rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <i data-lucide="minus" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">해당없음</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">2</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. 33개 검사항목 표 (데스크톱: compact 표 / 모바일: 원칙별 카드 목록) -->
+      <section aria-labelledby="results-heading" class="flex flex-col gap-md">
+        <h2 id="results-heading" class="sr-only">KWCAG 2.2 33개 검사항목 결과</h2>
+
+        <!-- 데스크톱 표 -->
+        <div id="desktop-table-wrap" data-component-id="table-compact" data-component-type="table" data-component-variant="compact" class="hidden md:block w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden">
+          <table class="w-full border-collapse text-left">
+            <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <tr>
+                <th scope="col" class="py-md px-base text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">번호 · 검사항목</span>
+                </th>
+                <th scope="col" class="py-md px-base text-light-on-surface-variant dark:text-dark-on-surface-variant w-28">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">방식</span>
+                </th>
+                <th scope="col" class="py-md px-base text-light-on-surface-variant dark:text-dark-on-surface-variant w-32">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">판정</span>
+                </th>
+                <th scope="col" class="py-md px-base text-right text-light-on-surface-variant dark:text-dark-on-surface-variant w-24">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">위반</span>
+                </th>
+                <th scope="col" class="py-md px-base text-right text-light-on-surface-variant dark:text-dark-on-surface-variant w-28">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">수동확인</span>
+                </th>
+                <th scope="col" class="py-md px-base text-right text-light-on-surface-variant dark:text-dark-on-surface-variant w-24">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">준수</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="desktop-table-body" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <!-- JS로 4개 원칙 및 33개 항목 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 모바일 카드 목록 -->
+        <div id="mobile-card-list" class="flex flex-col gap-lg md:hidden">
+          <!-- JS로 원칙 묶음 + 카드 렌더링 -->
+        </div>
+      </section>
+
+      <!-- 수집하지 못한 항목 접힘 영역 (SC-04 상태 변형) -->
+      <section aria-label="수집하지 못한 항목" class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+        <button id="uncollected-toggle" type="button" aria-expanded="false" aria-controls="uncollected-panel" class="w-full flex items-center justify-between px-base py-md text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded-md">
+          <span class="inline-flex items-center gap-sm">
+            <i data-lucide="alert-circle" class="w-4 h-4 text-light-warning dark:text-dark-warning" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">수집하지 못한 항목 2건</span>
+          </span>
+          <i id="uncollected-chevron" data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+        </button>
+        <div id="uncollected-panel" hidden class="px-base pb-base pt-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <ul class="flex flex-col gap-sm">
+            <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-xs py-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface break-all">https://www.haengbok.example/archive/2021-budget.pdf</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">HTML 문서 아님 (PDF 파일)</span>
+            </li>
+            <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-xs py-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface break-all">https://www.haengbok.example/civil/legacy-popup</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">응답 시간 초과 (30초)</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- 점검 취소 확인 AlertDialog -->
+    <div id="cancel-dialog" role="alertdialog" aria-modal="true" aria-labelledby="cancel-dialog-title" aria-describedby="cancel-dialog-desc" hidden class="fixed inset-0 z-50 flex items-center justify-center p-base bg-light-on-surface/50 dark:bg-dark-surface-container-lowest/70">
+      <div class="w-full max-w-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg flex flex-col gap-base">
+        <h2 id="cancel-dialog-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+          진행 중인 점검을 취소할까요?
+        </h2>
+        <p id="cancel-dialog-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          지금 취소하면 현재까지 분석된 12쪽의 결과만 남고 나머지 페이지는 점검하지 않습니다.
+        </p>
+        <div class="flex items-center justify-end gap-sm pt-sm">
+          <button id="cancel-dialog-keep" type="button" class="inline-flex items-center justify-center h-[44px] md:h-[36px] px-md rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">계속 점검</span>
+          </button>
+          <button id="cancel-dialog-confirm" type="button" class="inline-flex items-center justify-center h-[44px] md:h-[36px] px-base rounded-md bg-light-destructive text-light-on-destructive dark:bg-dark-destructive dark:text-dark-on-destructive hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-destructive dark:focus-visible:outline-dark-destructive">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">점검 취소</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 알림 Toast (aria-live="polite", 닫기 버튼 포함) -->
+    <div id="toast-region" aria-live="polite" class="fixed bottom-lg right-lg z-40">
+      <div id="toast-card" hidden class="flex items-center gap-md px-base py-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-inverse-surface text-light-inverse-on-surface dark:bg-dark-inverse-surface dark:text-dark-inverse-on-surface">
+        <i data-lucide="circle-check" class="w-4 h-4" aria-hidden="true"></i>
+        <span id="toast-message" data-design-text-token="body-md" class="font-body text-body-md">보고서 내려받기를 시작했습니다.</span>
+        <button id="toast-close" type="button" aria-label="알림 닫기" class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-sm hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-inverse-primary">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // KWCAG 2.2 33개 검사항목 데이터 (7 위반, 6 수동확인, 18 준수, 2 해당없음 = 총 33개)
+    const PRINCIPLES = [
+      {
+        id: 'p1',
+        title: '1. 인식의 용이성',
+        items: [
+          { code: '5.1.1', name: '적절한 대체 텍스트 제공', method: '자동', status: '위반', recommended: false, fail: 12, manual: 3, pass: 16 },
+          { code: '5.2.1', name: '자막 제공', method: '반자동', status: '수동확인', recommended: false, fail: 0, manual: 2, pass: 0 },
+          { code: '5.3.1', name: '표의 구성', method: '자동', status: '위반', recommended: false, fail: 4, manual: 1, pass: 26 },
+          { code: '5.3.2', name: '콘텐츠의 선형화', method: '자동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 },
+          { code: '5.3.3', name: '명확한 지시 사항 제공', method: '수동', status: '수동확인', recommended: false, fail: 0, manual: 4, pass: 0 },
+          { code: '5.4.1', name: '색에 무관한 콘텐츠 인식', method: '반자동', status: '수동확인', recommended: false, fail: 0, manual: 5, pass: 0 },
+          { code: '5.4.2', name: '자동 재생 금지', method: '자동', status: '해당없음', recommended: false, fail: 0, manual: 0, pass: 0 },
+          { code: '5.4.3', name: '텍스트 콘텐츠의 명도 대비', method: '자동', status: '위반', recommended: false, fail: 9, manual: 2, pass: 20 },
+          { code: '5.4.4', name: '콘텐츠 간의 구분', method: '수동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 }
+        ]
+      },
+      {
+        id: 'p2',
+        title: '2. 운용의 용이성',
+        items: [
+          { code: '6.1.1', name: '키보드 사용 보장', method: '반자동', status: '위반', recommended: false, fail: 3, manual: 2, pass: 26 },
+          { code: '6.1.2', name: '초점 이동과 표시', method: '반자동', status: '위반', recommended: false, fail: 6, manual: 1, pass: 24 },
+          { code: '6.1.3', name: '조작 가능', method: '자동', status: '위반', recommended: true, fail: 8, manual: 0, pass: 23 },
+          { code: '6.1.4', name: '문자 단축키', method: '수동', status: '해당없음', recommended: false, fail: 0, manual: 0, pass: 0 },
+          { code: '6.2.1', name: '응답시간 조절', method: '수동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 },
+          { code: '6.2.2', name: '정지 기능 제공', method: '반자동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 },
+          { code: '6.3.1', name: '깜빡임과 번쩍임 사용 제한', method: '자동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 },
+          { code: '6.4.1', name: '반복 영역 건너뛰기', method: '자동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 },
+          { code: '6.4.2', name: '제목 제공', method: '자동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 },
+          { code: '6.4.3', name: '적절한 링크 텍스트', method: '반자동', status: '위반', recommended: false, fail: 5, manual: 2, pass: 24 },
+          { code: '6.4.4', name: '고정된 참조 위치 정보', method: '수동', status: '준수', recommended: true, fail: 0, manual: 0, pass: 31 },
+          { code: '6.5.1', name: '단일 포인터 입력 지원', method: '수동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 },
+          { code: '6.5.2', name: '포인터 입력 취소', method: '수동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 },
+          { code: '6.5.3', name: '레이블과 네임', method: '자동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 },
+          { code: '6.5.4', name: '동작기반 작동', method: '수동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 }
+        ]
+      },
+      {
+        id: 'p3',
+        title: '3. 이해의 용이성',
+        items: [
+          { code: '7.1.1', name: '기본 언어 표시', method: '자동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 },
+          { code: '7.2.1', name: '사용자 요구에 따른 실행', method: '반자동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 },
+          { code: '7.2.2', name: '찾기 쉬운 도움 정보', method: '수동', status: '준수', recommended: true, fail: 0, manual: 0, pass: 31 },
+          { code: '7.3.1', name: '오류 정정', method: '수동', status: '수동확인', recommended: false, fail: 0, manual: 3, pass: 0 },
+          { code: '7.3.2', name: '레이블 제공', method: '자동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 },
+          { code: '7.3.3', name: '접근 가능한 인증', method: '수동', status: '수동확인', recommended: false, fail: 0, manual: 1, pass: 0 },
+          { code: '7.3.4', name: '반복 입력 정보', method: '수동', status: '수동확인', recommended: true, fail: 0, manual: 2, pass: 0 }
+        ]
+      },
+      {
+        id: 'p4',
+        title: '4. 견고성',
+        items: [
+          { code: '8.1.1', name: '마크업 오류 방지', method: '자동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 },
+          { code: '8.2.1', name: '웹 애플리케이션 접근성 준수', method: '반자동', status: '준수', recommended: false, fail: 0, manual: 0, pass: 31 }
+        ]
+      }
+    ];
+
+    let activeFilter = 'all';
+    const collapsedPrinciples = new Set();
+
+    function statusBadgeHTML(status) {
+      if (status === '위반') {
+        return `<span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-destructive-container text-light-on-destructive-container dark:bg-dark-destructive-container dark:text-dark-on-destructive-container"><i data-lucide="circle-x" class="w-4 h-4" aria-hidden="true"></i><span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">위반</span></span>`;
+      }
+      if (status === '수동확인') {
+        return `<span data-component-id="badge-info" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-info-container text-light-on-info-container dark:bg-dark-info-container dark:text-dark-on-info-container"><i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i><span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">수동확인</span></span>`;
+      }
+      if (status === '준수') {
+        return `<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container"><i data-lucide="circle-check" class="w-4 h-4" aria-hidden="true"></i><span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">준수</span></span>`;
+      }
+      return `<span data-component-id="badge-muted" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant"><i data-lucide="minus" class="w-4 h-4" aria-hidden="true"></i><span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">해당없음</span></span>`;
+    }
+
+    function methodBadgeHTML(method) {
+      return `<span class="inline-flex items-center px-sm py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">${method}</span></span>`;
+    }
+
+    function recommendedBadgeHTML() {
+      return `<span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container dark:bg-dark-warning-container dark:text-dark-on-warning-container"><i data-lucide="triangle-alert" class="w-4 h-4" aria-hidden="true"></i><span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">권고</span></span>`;
+    }
+
+    function renderResults() {
+      const tbody = document.getElementById('desktop-table-body');
+      const mobileList = document.getElementById('mobile-card-list');
+      let desktopHtml = '';
+      let mobileHtml = '';
+
+      PRINCIPLES.forEach((principle) => {
+        const filteredItems = activeFilter === 'all'
+          ? principle.items
+          : principle.items.filter((item) => item.status === activeFilter);
+
+        if (filteredItems.length === 0) return;
+
+        const failCount = filteredItems.filter((i) => i.status === '위반').length;
+        const manualCount = filteredItems.filter((i) => i.status === '수동확인').length;
+        const passCount = filteredItems.filter((i) => i.status === '준수').length;
+        const isCollapsed = collapsedPrinciples.has(principle.id);
+
+        const summaryParts = [];
+        if (failCount > 0) summaryParts.push(`위반 ${failCount}`);
+        if (manualCount > 0) summaryParts.push(`수동확인 ${manualCount}`);
+        if (passCount > 0) summaryParts.push(`준수 ${passCount}`);
+        const subtotalText = summaryParts.join(' · ') || `항목 ${filteredItems.length}`;
+
+        // 데스크톱 원칙 묶음 행
+        desktopHtml += `
+          <tr class="bg-light-surface-container-low dark:bg-dark-surface-container">
+            <td colspan="6" class="py-sm px-base">
+              <button
+                type="button"
+                data-principle-toggle="${principle.id}"
+                aria-expanded="${!isCollapsed}"
+                class="w-full flex items-center justify-between text-left py-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded-sm"
+              >
+                <span class="inline-flex items-center gap-sm">
+                  <i data-lucide="${isCollapsed ? 'chevron-right' : 'chevron-down'}" class="w-[16px] h-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${principle.title} (${filteredItems.length})</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">${subtotalText}</span>
+              </button>
+            </td>
+          </tr>
+        `;
+
+        if (!isCollapsed) {
+          filteredItems.forEach((item) => {
+            desktopHtml += `
+              <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <td class="py-md px-base">
+                  <div class="flex flex-wrap items-center gap-sm">
+                    <a
+                      href="#item-${item.code}"
+                      class="text-light-primary dark:text-dark-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded-sm"
+                    >
+                      <span data-design-text-token="body-md" class="font-body text-body-md"><span class="tabular-nums">${item.code}</span> ${item.name}</span>
+                    </a>
+                    ${item.recommended ? recommendedBadgeHTML() : ''}
+                  </div>
+                </td>
+                <td class="py-md px-base">${methodBadgeHTML(item.method)}</td>
+                <td class="py-md px-base">${statusBadgeHTML(item.status)}</td>
+                <td class="py-md px-base text-right tabular-nums">
+                  <span data-design-text-token="body-md" class="font-body text-body-md ${item.fail > 0 ? 'text-light-destructive dark:text-dark-destructive font-medium' : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'}">${item.status === '해당없음' ? '-' : item.fail}</span>
+                </td>
+                <td class="py-md px-base text-right tabular-nums">
+                  <span data-design-text-token="body-md" class="font-body text-body-md ${item.manual > 0 ? 'text-light-info dark:text-dark-info font-medium' : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'}">${item.status === '해당없음' ? '-' : item.manual}</span>
+                </td>
+                <td class="py-md px-base text-right tabular-nums">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">${item.status === '해당없음' ? '-' : item.pass}</span>
+                </td>
+              </tr>
+            `;
+          });
+        }
+
+        // 모바일 원칙 묶음 + 카드 목록
+        mobileHtml += `
+          <div class="flex flex-col gap-sm">
+            <button
+              type="button"
+              data-principle-toggle="${principle.id}"
+              aria-expanded="${!isCollapsed}"
+              class="flex items-center justify-between py-sm px-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container text-left min-h-[44px]"
+            >
+              <span class="inline-flex items-center gap-sm">
+                <i data-lucide="${isCollapsed ? 'chevron-right' : 'chevron-down'}" class="w-[16px] h-[16px]" aria-hidden="true"></i>
+                <span data-design-text-token="title-md" class="font-title text-title-md whitespace-nowrap">${principle.title} (${filteredItems.length})</span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">${subtotalText}</span>
+            </button>
+        `;
+
+        if (!isCollapsed) {
+          filteredItems.forEach((item) => {
+            mobileHtml += `
+              <article class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-base flex flex-col gap-sm">
+                <div class="flex items-start justify-between gap-sm">
+                  <a href="#item-${item.code}" class="text-light-primary dark:text-dark-primary hover:underline min-h-[44px] inline-flex items-center">
+                    <span data-design-text-token="body-md" class="font-body text-body-md"><span class="tabular-nums">${item.code}</span> ${item.name}</span>
+                  </a>
+                </div>
+                <div class="flex flex-wrap items-center gap-sm">
+                  ${statusBadgeHTML(item.status)}
+                  ${methodBadgeHTML(item.method)}
+                  ${item.recommended ? recommendedBadgeHTML() : ''}
+                </div>
+                <div class="flex items-center gap-base pt-xs border-t border-light-outline-variant dark:border-dark-outline-variant tabular-nums">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">위반 <strong class="text-light-on-surface dark:text-dark-on-surface">${item.status === '해당없음' ? '-' : item.fail}</strong></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">수동확인 <strong class="text-light-on-surface dark:text-dark-on-surface">${item.status === '해당없음' ? '-' : item.manual}</strong></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">준수 <strong class="text-light-on-surface dark:text-dark-on-surface">${item.status === '해당없음' ? '-' : item.pass}</strong></span>
+                </div>
+              </article>
+            `;
+          });
+        }
+        mobileHtml += `</div>`;
+      });
+
+      tbody.innerHTML = desktopHtml;
+      mobileList.innerHTML = mobileHtml;
+      lucide.createIcons();
+
+      document.querySelectorAll('[data-principle-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-principle-toggle');
+          if (collapsedPrinciples.has(id)) {
+            collapsedPrinciples.delete(id);
+          } else {
+            collapsedPrinciples.add(id);
+          }
+          renderResults();
+        });
+      });
+    }
+
+    // 필터 버튼 동작
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          const isSelected = b.getAttribute('data-filter') === activeFilter;
+          b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            b.className = 'filter-btn inline-flex items-center gap-xs h-[44px] md:h-[36px] px-md rounded-full border border-light-primary dark:border-dark-primary bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary';
+          } else {
+            b.className = 'filter-btn inline-flex items-center gap-xs h-[44px] md:h-[36px] px-md rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary';
+          }
+        });
+        renderResults();
+      });
+    });
+
+    // 드롭다운 토글 헬퍼
+    function setupDropdown(btnId, listId) {
+      const btn = document.getElementById(btnId);
+      const list = document.getElementById(listId);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !list.hasAttribute('hidden');
+        document.querySelectorAll('[role="menu"]').forEach((m) => m.setAttribute('hidden', ''));
+        document.querySelectorAll('[aria-haspopup="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+        if (!isOpen) {
+          list.removeAttribute('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    }
+    setupDropdown('user-menu-btn', 'user-menu-list');
+    setupDropdown('report-menu-btn', 'report-menu-list');
+    setupDropdown('history-menu-btn', 'history-menu-list');
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('[role="menu"]').forEach((m) => m.setAttribute('hidden', ''));
+      document.querySelectorAll('[aria-haspopup="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    });
+
+    // 테마 전환 (라이트 <-> 다크)
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const moonIcon = document.getElementById('theme-icon-moon');
+    const sunIcon = document.getElementById('theme-icon-sun');
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeToggleBtn.setAttribute('aria-label', isDark ? '라이트 테마로 전환' : '다크 테마로 전환');
+      moonIcon.classList.toggle('hidden', isDark);
+      sunIcon.classList.toggle('hidden', !isDark);
+    });
+
+    // 수집하지 못한 항목 접힘
+    const uncollectedToggle = document.getElementById('uncollected-toggle');
+    const uncollectedPanel = document.getElementById('uncollected-panel');
+    const uncollectedChevron = document.getElementById('uncollected-chevron');
+    uncollectedToggle.addEventListener('click', () => {
+      const expanded = uncollectedToggle.getAttribute('aria-expanded') === 'true';
+      uncollectedToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (expanded) {
+        uncollectedPanel.setAttribute('hidden', '');
+        uncollectedChevron.setAttribute('data-lucide', 'chevron-down');
+      } else {
+        uncollectedPanel.removeAttribute('hidden');
+        uncollectedChevron.setAttribute('data-lucide', 'chevron-up');
+      }
+      lucide.createIcons();
+    });
+
+    // 다시 점검 / 진행 중 상태 & 취소 Dialog
+    const recheckBtn = document.getElementById('recheck-btn');
+    const summaryCompleted = document.getElementById('summary-completed');
+    const summaryProgress = document.getElementById('summary-progress');
+    const cancelAuditBtn = document.getElementById('cancel-audit-btn');
+    const cancelDialog = document.getElementById('cancel-dialog');
+    const cancelDialogKeep = document.getElementById('cancel-dialog-keep');
+    const cancelDialogConfirm = document.getElementById('cancel-dialog-confirm');
+
+    recheckBtn.addEventListener('click', () => {
+      summaryCompleted.setAttribute('hidden', '');
+      summaryProgress.removeAttribute('hidden');
+      recheckBtn.setAttribute('disabled', 'true');
+      recheckBtn.classList.add('opacity-60', 'cursor-not-allowed');
+    });
+
+    cancelAuditBtn.addEventListener('click', () => {
+      cancelDialog.removeAttribute('hidden');
+      cancelDialogKeep.focus();
+    });
+
+    cancelDialogKeep.addEventListener('click', () => {
+      cancelDialog.setAttribute('hidden', '');
+      cancelAuditBtn.focus();
+    });
+
+    cancelDialogConfirm.addEventListener('click', () => {
+      cancelDialog.setAttribute('hidden', '');
+      summaryProgress.setAttribute('hidden', '');
+      summaryCompleted.removeAttribute('hidden');
+      recheckBtn.removeAttribute('disabled');
+      recheckBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+      showToast('점검을 취소했습니다.');
+    });
+
+    // 보고서 내려받기 Toast
+    const toastCard = document.getElementById('toast-card');
+    const toastMessage = document.getElementById('toast-message');
+    const toastClose = document.getElementById('toast-close');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toastCard.removeAttribute('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastCard.setAttribute('hidden', '');
+      }, 5000);
+    }
+
+    toastClose.addEventListener('click', () => {
+      toastCard.setAttribute('hidden', '');
+    });
+
+    document.querySelectorAll('[data-report-format]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const fmt = btn.getAttribute('data-report-format');
+        showToast(`${fmt} 보고서 내려받기를 시작했습니다.`);
+      });
+    });
+
+    // 초기 렌더링
+    document.addEventListener('DOMContentLoaded', () => {
+      renderResults();
+    });
+  </script>
+
+
+</body></html>

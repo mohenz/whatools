@@ -1,0 +1,420 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>항목 상세 5.1.1 · 행복시청 누리집 · 웹 접근성 분석</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004369',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#005B8D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5D5B7D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DAD6FE',
+        'light-on-secondary-container': '#2F2D4C',
+        'light-tertiary': '#633300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#844703',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-destructive': '#BA1A1A',
+        'light-on-destructive': '#FFFFFF',
+        'light-destructive-container': '#FFDAD6',
+        'light-on-destructive-container': '#93000A',
+        'light-success': '#146C2E',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D3F3DA',
+        'light-on-success-container': '#0B461B',
+        'light-warning': '#7A4F01',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF0C7',
+        'light-on-warning-container': '#5C3A00',
+        'light-info': '#004E8C',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#DCEEFF',
+        'light-on-info-container': '#003563',
+        'light-muted': '#585F67',
+        'light-on-muted': '#FFFFFF',
+        'light-muted-container': '#E7E7F3',
+        'light-on-muted-container': '#41474F',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D8D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FE',
+        'light-surface-container': '#ECEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DDE3EC',
+        'light-on-surface-variant': '#41474F',
+        'light-outline': '#717880',
+        'light-outline-variant': '#C0C7D0',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#EFF0FC',
+        'light-inverse-primary': '#95CCFF',
+        'dark-primary': '#95CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#005B8D',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#C6C2EA',
+        'dark-on-secondary': '#2F2D4C',
+        'dark-secondary-container': '#4A4869',
+        'dark-on-secondary-container': '#E3DFFF',
+        'dark-tertiary': '#FFB77C',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#844703',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-destructive': '#FFB4AB',
+        'dark-on-destructive': '#690005',
+        'dark-destructive-container': '#93000A',
+        'dark-on-destructive-container': '#FFDAD6',
+        'dark-success': '#7CE095',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#0B461B',
+        'dark-on-success-container': '#D3F3DA',
+        'dark-warning': '#F5C451',
+        'dark-on-warning': '#3D2600',
+        'dark-warning-container': '#5C3A00',
+        'dark-on-warning-container': '#FEF0C7',
+        'dark-info': '#95CCFF',
+        'dark-on-info': '#003352',
+        'dark-info-container': '#004A75',
+        'dark-on-info-container': '#DCEEFF',
+        'dark-muted': '#A5ACB5',
+        'dark-on-muted': '#191B23',
+        'dark-muted-container': '#272A32',
+        'dark-on-muted-container': '#C0C7D0',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#363942',
+        'dark-surface-container-lowest': '#0B0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#41474F',
+        'dark-on-surface-variant': '#C0C7D0',
+        'dark-outline': '#8B919A',
+        'dark-outline-variant': '#41474F',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#156395',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '40px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { word-break: keep-all; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-sm focus:left-sm focus:z-50 focus:px-base focus:py-sm focus:rounded-md focus:bg-light-primary focus:text-light-on-primary">
+      <span data-design-text-token="label-lg" class="font-label text-label-lg">본문 바로가기</span>
+    </a>
+
+    <!-- SC-00 공통 상단 바 -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+      <div class="max-w-6xl mx-auto px-base md:px-lg h-[64px] flex items-center justify-between gap-base">
+        <div class="flex items-center gap-lg">
+          <a href="#projects" class="inline-flex items-center gap-sm text-light-on-surface dark:text-dark-on-surface">
+            <i data-lucide="shield-check" class="w-5 h-5 text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+            <span data-design-text-token="title-md" class="font-title text-title-md whitespace-nowrap">웹 접근성 분석</span>
+          </a>
+          <nav aria-label="주 메뉴" class="hidden sm:flex items-center gap-md">
+            <a href="#projects" aria-current="page" class="inline-flex items-center h-[36px] px-md rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">프로젝트</span>
+            </a>
+            <a href="#settings" class="inline-flex items-center h-[36px] px-md rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">설정</span>
+            </a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-sm">
+          <button id="theme-toggle-btn" type="button" aria-label="다크 테마로 전환" class="inline-flex items-center justify-center w-[44px] h-[44px] md:w-[40px] md:h-[40px] rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+            <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4" aria-hidden="true"></i>
+            <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden" aria-hidden="true"></i>
+          </button>
+          <span class="inline-flex items-center h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">김민준</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-base md:px-lg py-lg md:py-xl flex flex-col gap-lg">
+      <!-- 1. Breadcrumb + 돌아가기 -->
+      <nav aria-label="현재 위치" class="flex flex-wrap items-center gap-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <a href="#projects" class="hover:underline text-light-primary dark:text-dark-primary"><span data-design-text-token="body-sm" class="font-body text-body-sm">프로젝트</span></a>
+        <span aria-hidden="true">/</span>
+        <a href="#audit-result" class="hover:underline text-light-primary dark:text-dark-primary"><span data-design-text-token="body-sm" class="font-body text-body-sm">행복시청 누리집 · 점검 결과</span></a>
+        <span aria-hidden="true">/</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">5.1.1</span>
+      </nav>
+
+      <!-- 2. 제목 + 판정·방식·지침 한 줄 -->
+      <section class="flex flex-col gap-sm">
+        <div class="flex flex-wrap items-center gap-sm">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg">
+            5.1.1 적절한 대체 텍스트 제공
+          </h1>
+          <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-destructive-container text-light-on-destructive-container dark:bg-dark-destructive-container dark:text-dark-on-destructive-container">
+            <i data-lucide="circle-x" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">위반</span>
+          </span>
+          <span class="inline-flex items-center px-sm py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">자동</span>
+          </span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          텍스트 아닌 콘텐츠는 그 의미나 용도를 인식할 수 있도록 대체 텍스트를 제공해야 합니다.
+        </p>
+      </section>
+
+      <!-- 3. 이 항목은 무엇을 확인하나요 (Collapsible) -->
+      <section class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+        <button id="guide-toggle" type="button" aria-expanded="false" aria-controls="guide-panel" class="w-full flex items-center justify-between px-base py-md text-left min-h-[44px]">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">이 항목은 무엇을 확인하나요</span>
+          <i id="guide-chevron" data-lucide="chevron-down" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+        </button>
+        <div id="guide-panel" hidden class="px-base pb-base pt-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-xs">
+          <p data-design-text-token="body-md" class="font-body text-body-md">
+            &lt;img&gt;, &lt;input type=&#34;image&#34;&gt;, &lt;area&gt;, 의미 있는 SVG 요소에 alt 또는 접근 가능한 이름이 누락되었거나 파일명·의미 없는 문자열이 들어가 있는지 확인합니다.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            출처: 「웹 접근성을 고려한 콘텐츠 제작기법 2.2 개정판」, 한국지능정보사회진흥원
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. 필터 + 페이지 검색 -->
+      <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+        <div role="group" aria-label="판정 필터" class="flex flex-wrap items-center gap-sm">
+          <button type="button" data-filter="all" aria-pressed="true" class="item-filter h-[44px] md:h-[36px] px-md rounded-full border border-light-primary bg-light-primary text-light-on-primary dark:border-dark-primary dark:bg-dark-primary dark:text-dark-on-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">전체 15</span>
+          </button>
+          <button type="button" data-filter="위반" aria-pressed="false" class="item-filter h-[44px] md:h-[36px] px-md rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">위반 12</span>
+          </button>
+          <button type="button" data-filter="수동확인" aria-pressed="false" class="item-filter h-[44px] md:h-[36px] px-md rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">수동확인 3</span>
+          </button>
+        </div>
+
+        <div class="w-full sm:w-72">
+          <label for="page-filter" class="sr-only">페이지 주소 검색</label>
+          <input id="page-filter" type="search" placeholder="페이지 주소 검색" class="w-full h-[44px] md:h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container">
+        </div>
+      </section>
+
+      <!-- 5. 발견 목록 (페이지별 묶음) -->
+      <section aria-label="발견 목록" class="flex flex-col gap-lg">
+        <!-- 페이지 1 -->
+        <div class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden">
+          <div class="px-base py-md bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-sm">
+            <a href="#page-detail" class="text-light-primary dark:text-dark-primary hover:underline">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm break-all">https://www.haengbok.example/notice/view?id=482</span>
+            </a>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">발견 2건</span>
+          </div>
+
+          <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <!-- 발견 1 -->
+            <article class="p-base flex flex-col lg:flex-row gap-base justify-between">
+              <div class="flex-1 flex flex-col gap-sm min-w-0">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-destructive-container text-light-on-destructive-container dark:bg-dark-destructive-container dark:text-dark-on-destructive-container">
+                    <i data-lucide="circle-x" class="w-4 h-4" aria-hidden="true"></i>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">위반</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">줄 214</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md">
+                  alt 속성이 없습니다. 이미지의 의미를 설명하는 대체 텍스트를 추가해 주세요.
+                </p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant break-all">
+                  main &gt; section.banner img:nth-child(2)
+                </p>
+                <div class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-sm flex items-center justify-between gap-sm">
+                  <pre class="overflow-x-auto font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface"><code>&lt;img src=&#34;/images/event.png&#34; width=&#34;320&#34; height=&#34;180&#34;&gt;</code></pre>
+                  <button type="button" class="copy-code-btn shrink-0 inline-flex items-center gap-xs h-[32px] px-sm rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+                    <i data-lucide="copy" class="w-4 h-4" aria-hidden="true"></i>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">코드 복사</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 스크린샷 썸네일 (색만 금지: 사각형 + 번호) -->
+              <div class="shrink-0">
+                <button type="button" id="open-shot-modal" aria-label="위반 위치 스크린샷 확대 보기 (표시 번호 1)" class="w-full lg:w-56 h-36 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-sm flex flex-col justify-between text-left hover:border-light-primary dark:hover:border-dark-primary">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">스크린샷</span>
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-sm bg-light-destructive text-light-on-destructive font-label text-label-sm">1</span>
+                  </div>
+                  <div class="w-full h-16 rounded-sm border-2 border-dashed border-light-destructive dark:border-dark-destructive flex items-center justify-center">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-destructive dark:text-dark-destructive">[1] 배너 이미지 영역</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">눌러서 확대</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 발견 2 (수동확인) -->
+            <article class="p-base flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-info-container text-light-on-info-container dark:bg-dark-info-container dark:text-dark-on-info-container">
+                  <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">수동확인</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">줄 248</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md">
+                대체 텍스트가 제공되었으나(&#34;포스터&#34;), 본문 정보와 동일한 내용을 충분히 전달하는지 사람이 확인해야 합니다.
+              </p>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant break-all">
+                main &gt; article.detail figure img
+              </p>
+              <div class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-sm flex items-center justify-between gap-sm">
+                <pre class="overflow-x-auto font-mono text-mono-sm"><code>&lt;img src=&#34;/upload/festival_2026_poster_final.jpg&#34; alt=&#34;포스터&#34; width=&#34;680&#34; height=&#34;960&#34;&gt;</code></pre>
+                <button type="button" class="copy-code-btn shrink-0 inline-flex items-center gap-xs h-[32px] px-sm rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+                  <i data-lucide="copy" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">코드 복사</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 스크린샷 확대 Dialog -->
+    <div id="shot-dialog" role="dialog" aria-modal="true" aria-labelledby="shot-dialog-title" hidden class="fixed inset-0 z-50 flex items-center justify-center p-base bg-light-on-surface/50 dark:bg-dark-surface-container-lowest/70">
+      <div class="w-full max-w-2xl rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg flex flex-col gap-base">
+        <div class="flex items-center justify-between">
+          <h2 id="shot-dialog-title" data-design-text-token="headline-md" class="font-headline text-headline-md">위반 위치 스크린샷 (번호 1)</h2>
+          <button id="close-shot-modal" type="button" aria-label="창 닫기" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md hover:bg-light-surface-container">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="h-72 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg flex items-center justify-center">
+          <div class="w-full max-w-md h-40 rounded-sm border-2 border-light-destructive dark:border-dark-destructive flex flex-col items-center justify-center gap-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+            <span class="inline-flex items-center justify-center px-sm py-xs rounded-sm bg-light-destructive text-light-on-destructive font-label text-label-sm">위반 #1</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">main &gt; section.banner img:nth-child(2)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const moon = document.getElementById('theme-icon-moon');
+      const sun = document.getElementById('theme-icon-sun');
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        themeBtn.setAttribute('aria-label', isDark ? '라이트 테마로 전환' : '다크 테마로 전환');
+        moon.classList.toggle('hidden', isDark);
+        sun.classList.toggle('hidden', !isDark);
+      });
+
+      const guideBtn = document.getElementById('guide-toggle');
+      const guidePanel = document.getElementById('guide-panel');
+      const guideChevron = document.getElementById('guide-chevron');
+      guideBtn.addEventListener('click', () => {
+        const open = guideBtn.getAttribute('aria-expanded') === 'true';
+        guideBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        if (open) { guidePanel.setAttribute('hidden', ''); guideChevron.setAttribute('data-lucide', 'chevron-down'); }
+        else { guidePanel.removeAttribute('hidden'); guideChevron.setAttribute('data-lucide', 'chevron-up'); }
+        lucide.createIcons();
+      });
+
+      const shotDialog = document.getElementById('shot-dialog');
+      const openShot = document.getElementById('open-shot-modal');
+      const closeShot = document.getElementById('close-shot-modal');
+      openShot.addEventListener('click', () => { shotDialog.removeAttribute('hidden'); closeShot.focus(); });
+      closeShot.addEventListener('click', () => { shotDialog.setAttribute('hidden', ''); openShot.focus(); });
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로그인 · 웹 접근성 분석</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004369',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#005B8D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5D5B7D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DAD6FE',
+        'light-on-secondary-container': '#2F2D4C',
+        'light-tertiary': '#633300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#844703',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-destructive': '#BA1A1A',
+        'light-on-destructive': '#FFFFFF',
+        'light-destructive-container': '#FFDAD6',
+        'light-on-destructive-container': '#93000A',
+        'light-success': '#146C2E',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D3F3DA',
+        'light-on-success-container': '#0B461B',
+        'light-warning': '#7A4F01',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF0C7',
+        'light-on-warning-container': '#5C3A00',
+        'light-info': '#004E8C',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#DCEEFF',
+        'light-on-info-container': '#003563',
+        'light-muted': '#585F67',
+        'light-on-muted': '#FFFFFF',
+        'light-muted-container': '#E7E7F3',
+        'light-on-muted-container': '#41474F',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D8D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FE',
+        'light-surface-container': '#ECEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DDE3EC',
+        'light-on-surface-variant': '#41474F',
+        'light-outline': '#717880',
+        'light-outline-variant': '#C0C7D0',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#EFF0FC',
+        'light-inverse-primary': '#95CCFF',
+        'dark-primary': '#95CCFF',
+        'dark-on-primary': '#003352',
+        'dark-primary-container': '#005B8D',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#C6C2EA',
+        'dark-on-secondary': '#2F2D4C',
+        'dark-secondary-container': '#4A4869',
+        'dark-on-secondary-container': '#E3DFFF',
+        'dark-tertiary': '#FFB77C',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#844703',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-destructive': '#FFB4AB',
+        'dark-on-destructive': '#690005',
+        'dark-destructive-container': '#93000A',
+        'dark-on-destructive-container': '#FFDAD6',
+        'dark-success': '#7CE095',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#0B461B',
+        'dark-on-success-container': '#D3F3DA',
+        'dark-warning': '#F5C451',
+        'dark-on-warning': '#3D2600',
+        'dark-warning-container': '#5C3A00',
+        'dark-on-warning-container': '#FEF0C7',
+        'dark-info': '#95CCFF',
+        'dark-on-info': '#003352',
+        'dark-info-container': '#004A75',
+        'dark-on-info-container': '#DCEEFF',
+        'dark-muted': '#A5ACB5',
+        'dark-on-muted': '#191B23',
+        'dark-muted-container': '#272A32',
+        'dark-on-muted-container': '#C0C7D0',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#363942',
+        'dark-surface-container-lowest': '#0B0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#41474F',
+        'dark-on-surface-variant': '#C0C7D0',
+        'dark-outline': '#8B919A',
+        'dark-outline-variant': '#41474F',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#156395',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '40px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { word-break: keep-all; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-spin { animation: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-sm focus:left-sm focus:z-50 focus:px-base focus:py-sm focus:rounded-md focus:bg-light-primary focus:text-light-on-primary dark:focus:bg-dark-primary dark:focus:text-dark-on-primary">
+      <span data-design-text-token="label-lg" class="font-label text-label-lg">본문 바로가기</span>
+    </a>
+
+    <header class="max-w-6xl w-full mx-auto px-base md:px-lg h-[64px] flex items-center justify-end">
+      <button id="theme-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="다크 테마로 전환" class="inline-flex items-center justify-center w-[44px] h-[44px] md:w-[40px] md:h-[40px] rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+        <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4" aria-hidden="true"></i>
+        <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="flex-1 flex items-center justify-center px-base py-xl">
+      <div class="w-full max-w-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg md:p-xl flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <div class="inline-flex items-center gap-sm text-light-primary dark:text-dark-primary">
+            <i data-lucide="shield-check" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-design-text-token="title-md" class="font-title text-title-md">웹 접근성 분석</span>
+          </div>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            로그인
+          </h1>
+        </div>
+
+        <!-- 오류 / 잠금 알림 영역 -->
+        <div id="login-alert" role="alert" hidden class="flex items-start gap-sm p-md rounded-md bg-light-destructive-container text-light-on-destructive-container dark:bg-dark-destructive-container dark:text-dark-on-destructive-container">
+          <i data-lucide="circle-x" class="w-4 h-4 shrink-0 mt-xs" aria-hidden="true"></i>
+          <p id="login-alert-text" data-design-text-token="body-sm" class="font-body text-body-sm">
+            아이디 또는 비밀번호가 올바르지 않습니다. 다시 입력하거나 관리자에게 문의해 주세요.
+          </p>
+        </div>
+
+        <form id="login-form" novalidate class="flex flex-col gap-base">
+          <div class="flex flex-col gap-xs">
+            <label for="username" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              아이디
+            </label>
+            <input id="username" name="username" type="text" autocomplete="username" required value="kimminjun" class="h-[44px] md:h-[36px] px-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+            <p id="username-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-light-destructive dark:text-dark-destructive">
+              아이디를 입력해 주세요.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="password" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              비밀번호
+            </label>
+            <div class="relative flex items-center">
+              <input id="password" name="password" type="password" autocomplete="current-password" required value="••••••••••••" class="w-full h-[44px] md:h-[36px] pl-md pr-2xl rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+              <button id="toggle-password" type="button" aria-label="비밀번호 표시" aria-pressed="false" class="absolute right-0 inline-flex items-center justify-center w-[44px] h-[44px] md:w-[36px] md:h-[36px] text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded-md">
+                <i id="pw-eye" data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+                <i id="pw-eye-off" data-lucide="eye-off" class="w-4 h-4 hidden" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p id="password-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-light-destructive dark:text-dark-destructive">
+              비밀번호를 입력해 주세요.
+            </p>
+          </div>
+
+          <button id="login-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-sm inline-flex items-center justify-center gap-sm h-[48px] md:h-[40px] px-base rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary transition-opacity duration-state-change">
+            <i id="login-spinner" data-lucide="loader-circle" class="w-4 h-4 animate-spin hidden" aria-hidden="true"></i>
+            <span id="login-submit-label" data-design-text-token="label-lg" class="font-label text-label-lg">로그인</span>
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const moon = document.getElementById('theme-icon-moon');
+      const sun = document.getElementById('theme-icon-sun');
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        themeBtn.setAttribute('aria-label', isDark ? '라이트 테마로 전환' : '다크 테마로 전환');
+        moon.classList.toggle('hidden', isDark);
+        sun.classList.toggle('hidden', !isDark);
+      });
+
+      const pwInput = document.getElementById('password');
+      const pwBtn = document.getElementById('toggle-password');
+      const pwEye = document.getElementById('pw-eye');
+      const pwEyeOff = document.getElementById('pw-eye-off');
+      pwBtn.addEventListener('click', () => {
+        const show = pwInput.type === 'password';
+        pwInput.type = show ? 'text' : 'password';
+        pwBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+        pwBtn.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 표시');
+        pwEye.classList.toggle('hidden', show);
+        pwEyeOff.classList.toggle('hidden', !show);
+      });
+
+      const form = document.getElementById('login-form');
+      const username = document.getElementById('username');
+      const userErr = document.getElementById('username-error');
+      const pwErr = document.getElementById('password-error');
+      const alertBox = document.getElementById('login-alert');
+      const submitBtn = document.getElementById('login-submit');
+      const submitLabel = document.getElementById('login-submit-label');
+      const spinner = document.getElementById('login-spinner');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        userErr.setAttribute('hidden', '');
+        pwErr.setAttribute('hidden', '');
+        alertBox.setAttribute('hidden', '');
+
+        if (!username.value.trim()) {
+          userErr.removeAttribute('hidden');
+          username.focus();
+          return;
+        }
+        if (!pwInput.value.trim()) {
+          pwErr.removeAttribute('hidden');
+          pwInput.focus();
+          return;
+        }
+
+        submitBtn.setAttribute('disabled', 'true');
+        spinner.classList.remove('hidden');
+        submitLabel.textContent = '로그인 중…';
+        setTimeout(() => {
+          submitBtn.removeAttribute('disabled');
+          spinner.classList.add('hidden');
+          submitLabel.textContent = '로그인';
+          alertBox.removeAttribute('hidden');
+        }, 800);
+      });
+    });
+  </script>
+
+
+</body></html>
