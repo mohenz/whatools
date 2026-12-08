@@ -164,6 +164,7 @@
       for (const el of media) {
         const hasTrack = !!el.querySelector('track[kind="captions"], track[kind="subtitles"], track:not([kind])');
         if (!hasTrack) add(out, "5.2.1", "수동확인", el, el.localName + " 요소에 자막(track)이 없습니다. 영상·음성에 자막·대본·수어가 있는지 확인해 주세요.");
+        else add(out, "5.2.1", "수동확인", el, "자막 트랙이 있습니다. 음성 내용과 동기화되고 빠짐없이 제공되는지 확인해 주세요.");
         const playing = !el.paused && !el.muted && el.volume > 0 && el.currentTime > 0;
         if ((el.autoplay && !el.muted) || playing) add(out, "5.4.2", "위반", el, "소리가 자동으로 재생됩니다. 재생을 멈추는 수단을 제공하거나 3초 안에 멈추게 해 주세요.");
       }
@@ -176,6 +177,7 @@
       set("5.3.1", tables.length > 0);
       for (const t of tables) {
         if (!t.querySelector("th")) add(out, "5.3.1", "수동확인", t, "데이터 표에 제목 셀(th)이 없습니다. 배치용 표인지 데이터 표인지 확인해 주세요.");
+        else add(out, "5.3.1", "수동확인", t, "표 제목 셀이 있습니다. 제목·요약과 행·열 제목의 연결이 데이터 구조에 맞는지 확인해 주세요.");
       }
     }
 
@@ -308,6 +310,101 @@
           add(out, "7.3.2", "위반", el, "입력 컨트롤에 레이블이 없습니다. label 요소를 연결해 주세요.");
         }
       }
+    }
+
+    // KWCAG 반자동 항목: 위험 신호를 찾고 확정할 수 없는 기준은 수동확인으로 남긴다.
+    {
+      const potential = [...document.querySelectorAll("[onclick], [onmousedown], [onmouseup], [onpointerdown], [onpointerup]")].filter((el) => isVisible(el) && !inHidden(el));
+      const nonKeyboard = potential.filter((el) => !/^(a|button|input|select|textarea|summary)$/.test(el.localName) && !/^(button|link|checkbox|radio|switch|tab|menuitem)$/.test(el.getAttribute("role") || "") && !(el.hasAttribute("tabindex") && el.tabIndex >= 0) && !el.hasAttribute("onkeydown") && !el.hasAttribute("onkeyup"));
+      const hasFocusableControl = !!document.querySelector('a[href], button, input:not([type="hidden"]), select, textarea, summary, [tabindex]:not([tabindex="-1"])');
+      set("6.1.1", potential.length > 0 || hasFocusableControl);
+      for (const el of nonKeyboard) add(out, "6.1.1", "위반", el, "마우스 이벤트가 있지만 키보드로 초점을 받거나 동작할 수 없는 요소입니다. 키보드 동작을 제공해 주세요.");
+      for (const el of potential.filter((e) => !nonKeyboard.includes(e))) add(out, "6.1.1", "수동확인", el, "사용자 정의 동작이 있습니다. 키보드만으로 같은 기능을 사용할 수 있는지 확인해 주세요.");
+
+      const accesskeys = [...document.querySelectorAll("[accesskey]")].filter((el) => isVisible(el) && !inHidden(el));
+      const hasScript = document.scripts.length > 0;
+      set("6.1.4", accesskeys.length > 0 || hasScript);
+      for (const el of accesskeys) add(out, "6.1.4", "수동확인", el, "문자 단축키가 있습니다. 끄기·재지정이 가능하거나 초점이 있을 때만 동작하는지 확인해 주세요.");
+      if (!accesskeys.length && hasScript) add(out, "6.1.4", "수동확인", document.scripts[0], "스크립트가 있어 문자 단축키를 사용하는지 소스만으로 판단할 수 없습니다. 단축키를 끄거나 재지정할 수 있는지 확인해 주세요.");
+
+      const refresh = [...document.querySelectorAll('meta[http-equiv="refresh" i]')][0];
+      const timerScripts = [...document.scripts].filter((s) => /setTimeout|setInterval|countdown|session.{0,20}(?:expire|timeout)|time.?limit/i.test(s.textContent || ""));
+      set("6.2.1", !!refresh || timerScripts.length > 0);
+      if (refresh) {
+        const seconds = Number.parseFloat((refresh.getAttribute("content") || "").split(";")[0]);
+        add(out, "6.2.1", Number.isFinite(seconds) && seconds < 20 ? "위반" : "수동확인", refresh, Number.isFinite(seconds) && seconds < 20 ? "20초보다 짧은 자동 이동·갱신이 설정되어 있습니다. 시간 제한을 해제하거나 조절 수단을 제공해 주세요." : "자동 이동·갱신이 설정되어 있습니다. 시간 제한을 조절하거나 해제할 수 있는지 확인해 주세요.");
+      }
+      for (const el of timerScripts.slice(0, 3)) add(out, "6.2.1", "수동확인", el, "시간 제한이나 카운트다운 관련 스크립트가 있습니다. 이용자가 제한을 해제하거나 충분한 시간을 연장할 수 있는지 확인해 주세요.");
+
+      const animated = [...document.querySelectorAll("*")].filter((el) => isVisible(el) && !inHidden(el) && (getComputedStyle(el).animationName !== "none" && getComputedStyle(el).animationDuration !== "0s" || el.localName === "marquee" || (el.localName === "video" && el.autoplay) || (el.localName === "img" && /\.gif(?:$|[?#])/i.test(el.src))));
+      set("6.2.2", animated.length > 0);
+      for (const el of animated.slice(0, 5)) add(out, "6.2.2", "수동확인", el, "CSS 애니메이션이 있습니다. 멈춤·정지·이전·다음 기능이 있는지 확인해 주세요.");
+      const flashing = animated.filter((el) => el.localName === "marquee" || el.localName === "img" && /\.gif(?:$|[?#])/i.test(el.src) || el.localName === "video" && el.autoplay || getComputedStyle(el).animationDuration.split(",").some((d) => { const n = Number.parseFloat(d); const ms = d.trim().endsWith("ms") ? n : n * 1000; return ms >= 20 && ms <= 333; }));
+      set("6.3.1", flashing.length > 0);
+      for (const el of flashing.slice(0, 5)) add(out, "6.3.1", "수동확인", el, "초당 3~50회에 해당할 수 있는 CSS 애니메이션입니다. 실제 깜빡임 횟수와 화면 면적 기준을 확인해 주세요.");
+
+      const pdfs = [...document.querySelectorAll("a[href]")].filter((a) => /\.pdf(?:$|[?#])/i.test(a.getAttribute("href") || "") && isVisible(a) && !inHidden(a));
+      set("6.4.4", pdfs.length > 0);
+      for (const el of pdfs) add(out, "6.4.4", "수동확인", el, "PDF 링크가 있습니다. 쪽 이동 기능과 참조 위치 정보가 일관적인지 확인해 주세요.");
+      const draggable = [...document.querySelectorAll('[draggable="true"], [ondragstart], [ontouchstart]')].filter((el) => isVisible(el) && !inHidden(el));
+      const gestureScripts = [...document.scripts].filter((s) => /touchstart|touchmove|gesturechange|pointermove|dragstart/i.test(s.textContent || ""));
+      set("6.5.1", draggable.length > 0);
+      for (const el of draggable) add(out, "6.5.1", "수동확인", el, "끌기 또는 터치 동작이 있습니다. 단일 포인터로도 기능을 쓸 수 있는지 확인해 주세요.");
+      for (const el of gestureScripts.slice(0, 3)) add(out, "6.5.1", "수동확인", el, "스크립트에서 포인터·터치 동작을 찾았습니다. 단일 포인터 대체 조작도 있는지 확인해 주세요.");
+      const downEvents = potential.filter((el) => ["onmousedown", "onpointerdown", "ontouchstart"].some((a) => el.hasAttribute(a)));
+      const downScripts = [...document.scripts].filter((s) => /addEventListener\s*\(\s*["'](?:mousedown|pointerdown|touchstart)/i.test(s.textContent || ""));
+      set("6.5.2", downEvents.length > 0);
+      for (const el of downEvents) add(out, "6.5.2", "수동확인", el, "포인터 누름 동작이 있습니다. 실행 전에 취소하거나 실행 후 되돌릴 수 있는지 확인해 주세요.");
+      for (const el of downScripts.slice(0, 3)) add(out, "6.5.2", "수동확인", el, "스크립트에 포인터 누름 이벤트가 있습니다. 실행 취소나 되돌리기를 제공하는지 확인해 주세요.");
+      const motionScripts = [...document.scripts].filter((s) => /DeviceMotionEvent|DeviceOrientationEvent|devicemotion|deviceorientation/.test(s.textContent || ""));
+      set("6.5.4", motionScripts.length > 0);
+      for (const el of motionScripts.slice(0, 3)) add(out, "6.5.4", "수동확인", el, "기기 움직임 감지 코드가 있습니다. 동작을 UI 컨트롤로도 조작·해제할 수 있는지 확인해 주세요.");
+
+      const help = [...document.querySelectorAll("a[href]")].filter((a) => /도움말|문의|연락처|고객센터|faq|help|contact/i.test(norm(a.textContent) + " " + (a.getAttribute("href") || "")) && isVisible(a) && !inHidden(a));
+      set("7.2.2", help.length > 0);
+      for (const el of help) add(out, "7.2.2", "수동확인", el, "도움 정보 링크가 있습니다. 페이지마다 같은 상대적 위치·순서로 제공되는지 확인해 주세요.");
+
+      const forms = [...document.querySelectorAll("form")].filter(isVisible);
+      const invalid = forms.flatMap((form) => [...form.querySelectorAll("input:invalid, select:invalid, textarea:invalid")]);
+      set("7.3.1", forms.some((form) => form.querySelector("input,select,textarea")));
+      for (const el of invalid) {
+        const linked = (el.getAttribute("aria-describedby") || "").split(/\s+/).some((id) => { const n = document.getElementById(id); return n && /오류|잘못|필수|error|invalid/i.test(norm(n.textContent)); });
+        add(out, "7.3.1", linked ? "수동확인" : "위반", el, linked ? "오류 안내가 연결되어 있습니다. 원인과 정정 방법을 설명하는지 확인해 주세요." : "유효하지 않은 입력에 오류 안내가 연결되지 않았습니다. 위치·원인·정정 방법을 텍스트로 제공해 주세요.");
+      }
+      const captcha = [...document.querySelectorAll("iframe, img, input, [role='img']")].filter((el) => /captcha|recaptcha|보안문자|자동입력방지/i.test((el.getAttribute("src") || "") + " " + (el.getAttribute("alt") || "") + " " + (el.getAttribute("name") || "") + " " + (el.getAttribute("title") || "")) && isVisible(el));
+      set("7.3.3", captcha.length > 0);
+      for (const el of captcha) add(out, "7.3.3", "수동확인", el, "인지 기능 테스트로 보이는 인증 요소가 있습니다. 다른 인증 방법도 제공되는지 확인해 주세요.");
+      const personal = [...document.querySelectorAll("input")].filter((el) => isVisible(el) && /name|email|phone|address|이름|메일|전화|주소/i.test((el.name || "") + " " + (el.id || "") + " " + (el.autocomplete || "")));
+      set("7.3.4", personal.length > 0);
+      for (const el of personal.filter((e) => !e.autocomplete || e.autocomplete === "off")) add(out, "7.3.4", "수동확인", el, "개인정보 입력 필드에 자동완성 힌트가 없습니다. 자동 입력 또는 선택 입력이 제공되는지 확인해 주세요.");
+
+      const roles = [...document.querySelectorAll("[role]")].filter((el) => isVisible(el) && !inHidden(el));
+      const nativeControls = [...document.querySelectorAll('a[href], button, input:not([type="hidden"]), select, textarea')].filter((el) => isVisible(el) && !inHidden(el));
+      set("8.2.1", roles.length > 0 || nativeControls.length > 0);
+      for (const el of roles) {
+        const role = el.getAttribute("role") || "";
+        if (/^(button|link|checkbox|radio|switch|tab|menuitem|textbox|combobox)$/.test(role) && !accName(el).name) add(out, "8.2.1", "위반", el, `role="${role}" 컨트롤의 접근 가능한 이름이 없습니다.`);
+      }
+      if (roles.length > 0) add(out, "8.2.1", "수동확인", roles[0], "ARIA 역할을 사용하는 요소가 있습니다. 이름·역할·상태·값이 보조기술에 올바르게 전달되는지 확인해 주세요.");
+      else if (nativeControls.length > 0) add(out, "8.2.1", "수동확인", nativeControls[0], "사용자 인터페이스 컨트롤이 있습니다. 이름·역할·상태·값이 접근성 API와 보조기술에 올바르게 전달되는지 확인해 주세요.");
+    }
+
+    // 자동 판정할 수 없는 콘텐츠·시각 기준은 징후가 있는 경우 수동확인을 제공한다.
+    {
+      const headings = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].filter(isVisible);
+      const positiveTab = [...document.querySelectorAll("[tabindex]")].filter((e) => Number(e.getAttribute("tabindex")) > 0 && isVisible(e));
+      set("5.3.2", true);
+      for (const el of positiveTab) add(out, "5.3.2", "수동확인", el, "양수 tabindex가 있어 DOM 순서와 화면·읽기 순서가 다를 수 있습니다. 논리적 순서를 확인해 주세요.");
+      if (headings.length > 1) add(out, "5.3.2", "수동확인", headings[0], "제목 구조가 있습니다. CSS 배치와 보조기술 읽기 순서가 논리적으로 일치하는지 확인해 주세요.");
+      const directional = [...document.querySelectorAll("body *")].filter((e) => e.children.length === 0 && /빨간색|파란색|초록색|왼쪽|오른쪽|위쪽|아래쪽|동그라미|세모|네모|소리로|색으로/i.test(norm(e.textContent)) && isVisible(e) && !inHidden(e));
+      set("5.3.3", directional.length > 0);
+      for (const el of directional) add(out, "5.3.3", "수동확인", el, "색·방향·모양·소리에 의존하는 지시일 수 있습니다. 텍스트 이름 등 다른 방법도 제공되는지 확인해 주세요.");
+      const semanticHints = [...document.querySelectorAll("[class], [style]")].filter((e) => isVisible(e) && /선택|필수|오류|성공|실패|경고/.test(norm(e.textContent)) && (e.hasAttribute("style") || /(?:color|status|error|success|warning|selected|required)/i.test(typeof e.className === "string" ? e.className : ""))).slice(0, 8);
+      set("5.4.1", semanticHints.length > 0);
+      for (const el of semanticHints) add(out, "5.4.1", "수동확인", el, "색으로 상태를 표현할 수 있는 요소입니다. 텍스트·아이콘·무늬도 함께 제공되는지 확인해 주세요.");
+      const regions = [...document.querySelectorAll("main section, main article, [role='main'] section, [role='main'] article")].filter(isVisible);
+      set("5.4.4", regions.length > 1);
+      if (regions.length > 1) add(out, "5.4.4", "수동확인", regions[0], "인접한 콘텐츠 영역이 있습니다. 테두리·배경·간격으로 서로 구분되는지 확인해 주세요.");
     }
 
     // 페이지 정보

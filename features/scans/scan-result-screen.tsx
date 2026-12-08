@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { IMPLEMENTED } from "@/engine/rules";
 import { formatCount, formatPercent } from "@/lib/format";
 import { RULES } from "@/lib/kwcag";
 import { filterCounts, groupRows, type ResultRow, type VerdictFilter } from "@/lib/scan-view";
@@ -93,7 +92,7 @@ export function ScanResultScreen({ project, scan, history, rows, manualRemaining
             </p>
             <p className="text-[13px] leading-5 text-muted-foreground">준수율 = 준수 항목 ÷ (준수 + 위반 항목)이며, 사람이 확인해야 하는 수동확인 항목은 분모에서 제외합니다.</p>
             <p className="text-[13px] leading-5 text-muted-foreground">
-              자동 점검을 지원하는 항목은 {IMPLEMENTED.size}개입니다. 나머지 {RULES.length - IMPLEMENTED.size}개 항목은 도구가 판단하지 못해 준수로 표시하지 않고 수동확인으로 두었습니다.
+              {RULES.length}개 항목 모두에서 자동 검출 또는 점검 단서를 수집합니다. 내용·맥락을 기계가 확정할 수 없는 기준은 수동확인으로 표시하며, 자동 결과만으로 준수를 단정하지 않습니다.
             </p>
           </section>
 

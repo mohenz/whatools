@@ -4,6 +4,7 @@
 //   작업기 : scans/<id>/ 아래의 나머지(scan.json 갱신, pages·findings·html·shots)
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import type { ProjectFormValues } from "@/lib/project-form";
 import type { AllowedEntry, Finding, ManualCheck, Scan, ScanPage } from "@/lib/types";
 
@@ -43,6 +44,14 @@ export const writeProjects = (list: StoredProject[]) => writeJson(file("projects
 // ── 허용 호스트·폴더 ──
 export const readAllowed = (kind: "hosts" | "folders") => readJson<AllowedEntry[]>(file(`allowed-${kind}.json`), []);
 export const writeAllowed = (kind: "hosts" | "folders", list: AllowedEntry[]) => writeJson(file(`allowed-${kind}.json`), list);
+export const allowedRootId = (value: string) => `root-${createHash("sha256").update(path.resolve(value).toLowerCase()).digest("hex").slice(0, 16)}`;
+export function resolveAllowedRoot(rootId: string): AllowedEntry | undefined {
+  const roots = readAllowed("folders");
+  const stable = roots.find((root) => allowedRootId(root.value) === rootId);
+  if (stable) return stable;
+  const legacyIndex = /^r([1-9]\d*)$/.exec(rootId);
+  return legacyIndex ? roots[Number(legacyIndex[1]) - 1] : undefined;
+}
 
 // ── 점검 ──
 const scanDir = (id: string) => file("scans", id);

@@ -40,8 +40,9 @@ async function processScan(scanId: string) {
   log(`${scanId}: 점검 시작 (${project.values.name})`);
   scan = update(scan, { status: "수집 중", startedAt: new Date().toISOString() });
   try {
+    const folderRoot = project.values.targetType === "폴더" ? store.resolveAllowedRoot(project.values.rootId) : undefined;
     const out = await runScan(
-      { values: project.values, allowedHosts: store.readAllowed("hosts").map((h) => h.value) },
+      { values: project.values, allowedHosts: store.readAllowed("hosts").map((h) => h.value), folderRootPath: folderRoot?.value },
       {
         shouldCancel: () => store.isCancelRequested(scanId),
         onProgress: (p) => {

@@ -17,7 +17,7 @@ export function outcomeOf(findings: Pick<Finding, "verdict">[], applicable: bool
   return applicable ? "pass" : "na";
 }
 
-/** 점검 전체 집계(항목별 위반·수동확인·준수 **페이지 수**). 구현하지 않은 항목은 모든 페이지가 수동확인이다. */
+/** 점검 전체 집계. 반자동·수동 항목은 위반이 없더라도 페이지 단위 준수로 확정하지 않는다. */
 export function aggregate(pages: PageAnalysis[], implemented: ReadonlySet<string>): RuleResult[] {
   return RULES.map((rule) => {
     if (pages.length === 0) return { ruleNo: rule.no, fail: 0, manual: 0, pass: 0 };
@@ -28,7 +28,7 @@ export function aggregate(pages: PageAnalysis[], implemented: ReadonlySet<string
     for (const p of pages) {
       const o = p.outcomes[rule.no];
       if (o === "fail") fail += 1;
-      else if (o === "manual") manual += 1;
+      else if (o === "manual" || (o === "pass" && rule.mode !== "자동")) manual += 1;
       else if (o === "pass") pass += 1;
     }
     return { ruleNo: rule.no, fail, manual, pass };

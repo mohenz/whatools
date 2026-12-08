@@ -5,6 +5,7 @@ import { aggregate, duplicateTitles, type PageAnalysis } from "./aggregate";
 import { analyzePage } from "./analyze-page";
 import { boardKey, isExcluded, looksNonHtml, normalizeLink, splitLines } from "./crawl";
 import { GuardError, assertAllowedUrl, isRequestAllowed } from "./guard";
+import { createFolderSite } from "./folder-site";
 import { IMPLEMENTED } from "./rules";
 
 export const USER_AGENT = "WhatoolsA11yScanner/0.1 (KWCAG 2.2 사전 점검 도구)";
@@ -15,6 +16,7 @@ const DOC_EXT = /\.(pdf|hwpx?|docx?|xlsx?|pptx?|zip|rar|7z)$/i;
 export interface ScanInput {
   values: ProjectFormValues;
   allowedHosts: string[];
+  folderRootPath?: string;
 }
 
 export interface ScanProgress {
@@ -44,11 +46,20 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** 점검할 사이트를 열어 규칙을 적용한다. 사이트를 여는 모든 요청에 SSRF 방어를 적용한다. */
 export async function runScan(input: ScanInput, hooks: ScanHooks): Promise<ScanOutput> {
   const { values, allowedHosts } = input;
-  if (values.targetType !== "주소") throw new GuardError("폴더 점검은 아직 지원하지 않습니다.");
-
+  let folderSite: Awaited<ReturnType<typeof createFolderSite>> | undefined;
   const starts: URL[] = [];
-  for (const raw of values.startUrls.map((u) => u.trim()).filter(Boolean)) starts.push(await assertAllowedUrl(raw, allowedHosts));
-  if (starts.length === 0) throw new GuardError("시작 주소가 없습니다.");
+  if (values.targetType === "주소") {
+    for (const raw of values.startUrls.map((u) => u.trim()).filter(Boolean)) starts.push(await assertAllowedUrl(raw, allowedHosts));
+  } else {
+    if (!input.folderRootPath) throw new GuardError("프로젝트의 허용 폴더를 찾을 수 없습니다. 설정에서 폴더를 다시 등록해 주세요.");
+    folderSite = await createFolderSite(input.folderRootPath, values.subPath);
+    const files = values.startMode === "all" ? folderSite.listHtml(Number(values.maxPages)) : values.entryFiles.map((f) => f.trim()).filter(Boolean);
+    for (const rel of files) starts.push(new URL(folderSite.urlFor(rel)));
+  }
+  if (starts.length === 0) {
+    await folderSite?.close();
+    throw new GuardError("시작 주소가 없습니다.");
+  }
   const origins = new Set(starts.map((u) => u.origin));
 
   const maxDepth = Number(values.maxDepth);
@@ -62,6 +73,7 @@ export async function runScan(input: ScanInput, hooks: ScanHooks): Promise<ScanO
   const seen = new Set<string>();
   const board = new Map<string, number>();
   const uncollected: ScanOutput["uncollected"] = [];
+  const displayTarget = (url: string) => folderSite ? folderSite.relativeFor(url) : url;
 
   const enqueue = (url: string, depth: number, front = false) => {
     if (seen.has(url)) return;
@@ -78,7 +90,9 @@ export async function runScan(input: ScanInput, hooks: ScanHooks): Promise<ScanO
     }
   }
 
-  const browser: Browser = await chromium.launch({ channel: "chrome", headless: true });
+  let browser: Browser;
+  try { browser = await chromium.launch({ channel: "chrome", headless: true }); }
+  catch (error) { await folderSite?.close(); throw error; }
   const dnsCache = new Map<string, boolean>();
   const blocked = new Map<string, number>();
   try {
@@ -91,7 +105,9 @@ export async function runScan(input: ScanInput, hooks: ScanHooks): Promise<ScanO
     });
     // 페이지가 여는 모든 요청(하위 자원·리다이렉트 포함)이 사설망으로 가지 않게 막는다
     await context.route("**/*", async (route) => {
-      if (await isRequestAllowed(route.request().url(), allowedHosts, undefined, dnsCache)) await route.continue();
+      const requestUrl = route.request().url();
+      const isLocalFolderRequest = !!folderSite && (() => { try { return new URL(requestUrl).origin === folderSite!.origin; } catch { return false; } })();
+      if (isLocalFolderRequest || (!folderSite && await isRequestAllowed(requestUrl, allowedHosts, undefined, dnsCache))) await route.continue();
       else {
         try {
           const h = new URL(route.request().url()).host;
@@ -126,22 +142,22 @@ export async function runScan(input: ScanInput, hooks: ScanHooks): Promise<ScanO
       } catch (e) {
         const msg = e instanceof Error ? e.message : String(e);
         const reason = /Timeout/i.test(msg) ? `응답 시간 초과 (${values.waitSeconds}초)` : /Download is starting/i.test(msg) ? "HTML 문서 아님 (파일 내려받기)" : "페이지를 열 수 없음";
-        uncollected.push({ target: url, reason });
+        uncollected.push({ target: displayTarget(url), reason });
         await sleep(PAGE_DELAY_MS);
         continue;
       }
       if (!resp) {
-        uncollected.push({ target: url, reason: "응답 없음" });
+        uncollected.push({ target: displayTarget(url), reason: "응답 없음" });
         continue;
       }
       const type = resp.headers()["content-type"] ?? "";
       if (resp.status() >= 400) {
-        uncollected.push({ target: url, reason: `HTTP ${resp.status()}` });
+        uncollected.push({ target: displayTarget(url), reason: `HTTP ${resp.status()}` });
         await sleep(PAGE_DELAY_MS);
         continue;
       }
       if (!/html/i.test(type)) {
-        uncollected.push({ target: url, reason: `HTML 문서 아님 (${type.split(";")[0] || "알 수 없음"})` });
+        uncollected.push({ target: displayTarget(url), reason: `HTML 문서 아님 (${type.split(";")[0] || "알 수 없음"})` });
         await sleep(PAGE_DELAY_MS);
         continue;
       }
@@ -166,7 +182,7 @@ export async function runScan(input: ScanInput, hooks: ScanHooks): Promise<ScanO
       }
       pages.push({
         id: pageId,
-        target: url,
+        target: displayTarget(url),
         title: analysis.info.title || "(제목 없음)",
         httpStatus: resp.status(),
         checkedAt: new Date().toISOString(),
@@ -177,14 +193,14 @@ export async function runScan(input: ScanInput, hooks: ScanHooks): Promise<ScanO
       await hooks.onProgress({ status: "분석 중", donePages: pages.length, totalPages: Math.min(maxPages, pages.length + queue.length) });
 
       // 다음 페이지 찾기
-      if (depth < maxDepth) {
+      if (depth < maxDepth && values.startMode !== "all") {
         const hrefs = (await page.evaluate("[...document.querySelectorAll('a[href]')].map((a) => a.href)")) as string[];
         for (const href of hrefs) {
           const n = normalizeLink(href, url, new URL(url).origin);
           if (!n || seen.has(n)) continue;
           if (isExcluded(n, exclude, values.excludeIncludeSub)) continue;
           if (looksNonHtml(n)) {
-            if (DOC_EXT.test(new URL(n).pathname) && !uncollected.some((u) => u.target === n)) uncollected.push({ target: n, reason: `HTML 문서 아님 (${new URL(n).pathname.split(".").pop()?.toUpperCase()} 파일)` });
+            if (DOC_EXT.test(new URL(n).pathname) && !uncollected.some((u) => u.target === displayTarget(n))) uncollected.push({ target: displayTarget(n), reason: `HTML 문서 아님 (${new URL(n).pathname.split(".").pop()?.toUpperCase()} 파일)` });
             seen.add(n);
             continue;
           }
@@ -217,6 +233,7 @@ export async function runScan(input: ScanInput, hooks: ScanHooks): Promise<ScanO
     return { cancelled, pages, findings: allFindings, results, uncollected, blocked: blockedList };
   } finally {
     await browser.close();
+    await folderSite?.close();
   }
 }
 

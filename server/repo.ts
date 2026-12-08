@@ -56,7 +56,10 @@ export async function getProject(id: string): Promise<Project | undefined> {
 export async function getProjectFormValues(id: string): Promise<ProjectFormValues | undefined> {
   await connection();
   const sp = store.readProjects().find((p) => p.id === id);
-  return sp ? { ...DEFAULT_VALUES, ...sp.values, consent: true } : undefined;
+  if (!sp) return undefined;
+  const values = { ...DEFAULT_VALUES, ...sp.values, consent: true };
+  const root = store.resolveAllowedRoot(values.rootId);
+  return root ? { ...values, rootId: store.allowedRootId(root.value) } : values;
 }
 
 export async function getScan(id: string): Promise<{ scan: Scan; project: Project } | undefined> {
@@ -101,7 +104,7 @@ export async function listManualChecks(scanId: string): Promise<ManualCheck[]> {
 
 export async function listRootOptions(): Promise<{ id: string; label: string }[]> {
   await connection();
-  return store.readAllowed("folders").map((f, i) => ({ id: `r${i + 1}`, label: f.note || `허용 폴더 ${i + 1}` }));
+  return store.readAllowed("folders").map((f, i) => ({ id: store.allowedRootId(f.value), label: f.note || `허용 폴더 ${i + 1}` }));
 }
 
 export async function listAllowedHostValues(): Promise<string[]> {
@@ -115,6 +118,11 @@ export async function listAllowedHosts(): Promise<AllowedEntry[]> {
 export async function listAllowedFolders(): Promise<AllowedEntry[]> {
   await connection();
   return store.readAllowed("folders");
+}
+
+/** 프로젝트에 저장된 루트 선택값을 현재 허용 목록의 항목으로 해석한다. */
+export function resolveProjectRoot(rootId: string): AllowedEntry | undefined {
+  return store.resolveAllowedRoot(rootId);
 }
 
 // ── 변경 ──

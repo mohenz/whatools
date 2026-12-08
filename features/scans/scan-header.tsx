@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Braces, ChevronDown, CircleCheck, ClipboardCheck, Download, FileCode, FileSpreadsheet, RotateCw, Settings2 } from "lucide-react";
-import { toast } from "sonner";
 import { TargetBadge } from "@/components/common/badges";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -55,10 +54,11 @@ export function ScanHeader({ project, scan, history, manualRemaining, canStart, 
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 {REPORTS.map(({ label, Icon }) => (
-                  // ponytail: 보고서 생성(설계 v0.2 6장 report)은 백엔드 구현 때 연결한다
-                  <DropdownMenuItem key={label} onSelect={() => toast.success("보고서 내려받기를 시작했습니다.")}>
-                    <Icon aria-hidden="true" />
-                    {label}
+                  <DropdownMenuItem key={label} asChild>
+                    <a href={`/api/scans/${scan.id}/report?format=${label === "HTML 보고서" ? "html" : label === "CSV 데이터" ? "csv" : "json"}`}>
+                      <Icon aria-hidden="true" />
+                      {label}
+                    </a>
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>

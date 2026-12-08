@@ -85,14 +85,16 @@ export function ItemDetailScreen({ scanId, project, row, findings, initialFilter
         <Empty className="border">
           <EmptyHeader>
             <EmptyTitle>
-              {!IMPLEMENTED.has(rule.no) ? "이 항목은 자동 점검이 아직 지원되지 않습니다" : verdict === "해당없음" ? "이 사이트에는 해당하는 요소가 없습니다" : "이 항목에서 발견된 위반이 없습니다"}
+              {!IMPLEMENTED.has(rule.no) ? "이 항목은 자동 점검이 아직 지원되지 않습니다" : verdict === "해당없음" ? "이 사이트에는 해당하는 요소가 없습니다" : verdict === "수동확인" ? "사람이 확인해야 하는 항목입니다" : "이 항목에서 발견된 위반이 없습니다"}
             </EmptyTitle>
             <EmptyDescription>
               {!IMPLEMENTED.has(rule.no)
                 ? "도구가 판단하지 못한 항목이라 준수로 표시하지 않았습니다. 위의 \"이 항목은 무엇을 확인하나요\"를 참고해 사람이 직접 확인해 주세요."
                 : verdict === "준수"
                   ? "점검한 모든 페이지가 이 항목을 지키고 있습니다."
-                  : "확인할 내용이 생기면 이곳에 표시됩니다."}
+                  : verdict === "수동확인"
+                    ? "자동 검사는 일부 신호만 확인합니다. 전체 기준을 충족하는지는 사람이 직접 확인해 주세요."
+                    : "확인할 내용이 생기면 이곳에 표시됩니다."}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
