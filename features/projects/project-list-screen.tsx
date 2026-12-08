@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FolderPlus, FolderSearch, Plus, Search } from "lucide-react";
 import { ScanStatusBadge, TargetBadge } from "@/components/common/badges";
 import { Pager } from "@/components/common/pager";
+import type { PageSize } from "@/lib/list";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
@@ -25,8 +26,8 @@ function dateText(item: ProjectListItem) {
   return item.scan?.startedAt ? formatDate(item.scan.startedAt) : "점검 전";
 }
 
-export function ProjectListScreen({ items, initialQuery, initialPage }: { items: ProjectListItem[]; initialQuery: string; initialPage: number }) {
-  const { query, setQuery, setPage, view, hasQuery, totalAll } = useProjectSearch(items, pick, initialQuery, initialPage);
+export function ProjectListScreen({ items, initialQuery, initialPage, initialPageSize }: { items: ProjectListItem[]; initialQuery: string; initialPage: number; initialPageSize: PageSize }) {
+  const { query, setQuery, setPage, setPageSize, view, hasQuery, totalAll } = useProjectSearch(items, pick, initialQuery, initialPage, initialPageSize);
 
   return (
     <>
@@ -160,7 +161,7 @@ export function ProjectListScreen({ items, initialQuery, initialPage }: { items:
                 ))}
               </ul>
 
-              <Pager from={view.from} to={view.to} total={view.total} page={view.page} pages={view.pages} onPage={setPage} suffix={hasQuery ? " (검색 결과)" : ""} />
+              <Pager total={view.total} page={view.page} pages={view.pages} pageSize={view.pageSize} onPage={setPage} onPageSize={setPageSize} suffix={hasQuery ? " (검색 결과)" : ""} />
             </>
           )}
         </>

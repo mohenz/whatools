@@ -28,7 +28,7 @@ interface Props {
 
 export function ItemDetailScreen({ scanId, project, row, findings, initialFilter }: Props) {
   const { rule, verdict } = row;
-  const { filter, setFilter, query, setQuery, view, groups, setPage } = useItemDetail(findings, initialFilter);
+  const { filter, setFilter, query, setQuery, view, groups, setPage, setPageSize } = useItemDetail(findings, initialFilter);
   const counts = findingCounts(findings);
   let number = 0;
 
@@ -147,7 +147,7 @@ export function ItemDetailScreen({ scanId, project, row, findings, initialFilter
                   </ul>
                 </div>
               ))}
-              <Pager from={view.from} to={view.to} total={view.total} page={view.page} pages={view.pages} onPage={setPage} />
+              <Pager total={view.total} page={view.page} pages={view.pages} pageSize={view.pageSize} onPage={setPage} onPageSize={setPageSize} />
             </section>
           )}
         </>

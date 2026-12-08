@@ -2,15 +2,16 @@
 
 import { useMemo, useState } from "react";
 import { filterFindings, groupByPage, type FindingFilter, type FindingView } from "@/lib/item-view";
-import { paginate } from "@/lib/list";
+import { DEFAULT_PAGE_SIZE, paginate, type PageSize } from "@/lib/list";
 
 export function useItemDetail(findings: FindingView[], initialFilter: FindingFilter) {
   const [filter, setFilterState] = useState<FindingFilter>(initialFilter);
   const [query, setQueryState] = useState("");
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSizeState] = useState<PageSize>(DEFAULT_PAGE_SIZE);
 
   const filtered = useMemo(() => filterFindings(findings, filter, query), [findings, filter, query]);
-  const view = paginate(filtered, page);
+  const view = paginate(filtered, page, pageSize);
   const groups = groupByPage(view.slice);
 
   function setFilter(next: string) {
@@ -24,5 +25,5 @@ export function useItemDetail(findings: FindingView[], initialFilter: FindingFil
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
   }
 
-  return { filter, setFilter, query, setQuery: (q: string) => { setQueryState(q); setPage(1); }, view, groups, setPage };
+  return { filter, setFilter, query, setQuery: (q: string) => { setQueryState(q); setPage(1); }, view, groups, setPage, setPageSize: (size: PageSize) => { setPageSizeState(size); setPage(1); } };
 }
